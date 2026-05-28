@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Maasai Culture | Olepolos Campsite — Authentic Cultural Experiences Kenya</title>
+  <meta name="description" content="Immerse yourself in authentic Maasai culture at Olepolos Campsite. Traditional dances, fire-making, warrior training, beadwork and community visits in Maasai Mara.">
+  <link rel="stylesheet" href="css/styles.css">
+  <style>
+    .hero-culture { background-image: url('images/IMG-20260525-WA0101.jpg'); }
+    .culture-pattern {
+      position: absolute; inset: 0; opacity: 0.04;
+      background-image: repeating-linear-gradient(
+        45deg, var(--gold) 0, var(--gold) 2px, transparent 0, transparent 50%
+      );
+      background-size: 20px 20px;
+    }
+    .culture-card {
+      background: rgba(255,255,255,0.03);
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: var(--radius-xl);
+      padding: 2.5rem;
+      transition: var(--transition);
+      position: relative; overflow: hidden;
+    }
+    .culture-card::before {
+      content: ''; position: absolute;
+      top: 0; left: 0; width: 100%; height: 4px;
+      background: linear-gradient(90deg, var(--sunset), var(--gold));
+      transform: scaleX(0); transition: transform 0.4s ease;
+    }
+    .culture-card:hover::before { transform: scaleX(1); }
+    .culture-card:hover { border-color: rgba(201,151,58,0.3); transform: translateY(-6px); }
+    .culture-icon { font-size: 3rem; margin-bottom: 1.25rem; display: block; }
+    .culture-title { font-family: var(--font-heading); font-size: 1.5rem; color: var(--ivory); font-weight: 600; margin-bottom: 0.75rem; }
+    .culture-text { font-size: 0.9rem; line-height: 1.8; color: var(--sand); }
+    .immersive-section {
+      position: relative; min-height: 80vh;
+      background-image: url('images/IMG-20260525-WA0012.jpg');
+      background-size: cover; background-position: center;
+      background-attachment: fixed;
+      display: flex; align-items: center;
+    }
+    .maasai-fact {
+      background: rgba(255,255,255,0.04);
+      border-left: 3px solid var(--gold);
+      border-radius: 0 var(--radius) var(--radius) 0;
+      padding: 1.5rem 1.75rem;
+      margin-bottom: 1.5rem;
+    }
+    .maasai-fact-title { font-family: var(--font-heading); font-size: 1.1rem; color: var(--gold); margin-bottom: 0.4rem; }
+    .maasai-fact-text { font-size: 0.875rem; line-height: 1.7; color: var(--sand); }
+    .tradition-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; }
+    .tradition-item {
+      display: flex; gap: 1.25rem; align-items: flex-start;
+      background: rgba(255,255,255,0.03);
+      border-radius: var(--radius-lg); padding: 1.75rem;
+      border: 1px solid rgba(255,255,255,0.06);
+      transition: var(--transition);
+    }
+    .tradition-item:hover { border-color: rgba(201,151,58,0.25); }
+    .tradition-icon { font-size: 2rem; flex-shrink: 0; }
+    .tradition-title { font-family: var(--font-heading); font-size: 1.1rem; color: var(--ivory); margin-bottom: 0.4rem; }
+    .tradition-text { font-size: 0.85rem; line-height: 1.7; color: var(--sand); }
+    @media(max-width:768px) { .tradition-grid { grid-template-columns:1fr; } }
+  </style>
+</head>
+<body>
+<div class="scroll-progress"></div>
+<nav class="navbar scrolled" id="navbar">
+  <a href="index.html" class="nav-logo">
+    <img src="images/logo.svg" alt="Olepolos Campsite Logo">
+  </a>
+  <div class="nav-links">
+    <a href="index.html">Home</a><a href="about.html">About</a><a href="experiences.html">Experiences</a>
+    <a href="accommodation.html">Stay</a><a href="walking-safaris.html">Safaris</a>
+    <a href="gallery.html">Gallery</a><a href="pricing.html">Pricing</a><a href="contact.html">Contact</a>
+    <a href="#" class="nav-cta" data-book>Book Now</a>
+  </div>
+  <div class="nav-hamburger" onclick="openMenu()"><span></span><span></span><span></span></div>
+</nav>
+<div class="nav-mobile-menu"><span class="nav-close">✕</span>
+  <a href="index.html">Home</a><a href="about.html">About</a><a href="experiences.html">Experiences</a>
+  <a href="accommodation.html">Accommodation</a><a href="walking-safaris.html">Walking Safaris</a>
+  <a href="trekking.html">Trekking</a><a href="maasai-culture.html">Maasai Culture</a>
+  <a href="gallery.html">Gallery</a><a href="pricing.html">Pricing</a>
+  <a href="transport.html">Transport</a><a href="community.html">Community</a>
+  <a href="contact.html">Contact</a><a href="booking.html" style="color:var(--gold);">📅 Book Now</a>
+</div>
+<div class="nav-overlay"></div>
+
+<section class="page-hero hero-culture">
+  <div class="page-hero-content container">
+    <div class="breadcrumb"><a href="index.html">Home</a><span>/</span>Maasai Culture</div>
+    <div class="section-eyebrow">Living Culture</div>
+    <h1 class="section-title" style="font-size:clamp(2.5rem,6vw,4.5rem);">The <em>Maasai</em> Way</h1>
+    <p style="font-size:1.05rem;color:var(--sand-light);max-width:560px;line-height:1.7;">One of the world's most iconic and resilient cultures — alive, proud, and welcoming you into its story.</p>
+  </div>
+</section>
+
+<!-- INTRO -->
+<section style="background:var(--charcoal);padding:8rem 0;">
+  <div class="container">
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:5rem;align-items:center;">
+      <div data-aos="fade-right">
+        <div class="section-eyebrow">Ancient & Living</div>
+        <h2 class="section-title">Meet the <em>Warriors</em> of the Mara</h2>
+        <div class="divider"></div>
+        <p class="section-subtitle">The Maasai people have called this land home for centuries. Their culture — rich with oral tradition, ceremony, warrior codes, and a profound relationship with cattle and nature — is one of Africa's most extraordinary living heritages.</p>
+        <br>
+        <p style="font-size:0.9rem;line-height:1.85;color:var(--sand);">At Olepolos, you don't just observe Maasai culture from behind a camera — you participate in it. Sit with elders, dance with warriors, learn to start fire from sticks, wear a shuka, and understand what it means to live in harmony with the land.</p>
+        <a href="#" class="btn btn-primary" data-book style="margin-top:2rem;">Experience Maasai Culture →</a>
+      </div>
+      <div data-aos="fade-left" data-aos-delay="200">
+        <img src="images/IMG-20260525-WA0102.jpg" alt="Maasai Culture" style="width:100%;height:500px;object-fit:cover;border-radius:var(--radius-xl);box-shadow:var(--shadow-lg);">
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CULTURAL EXPERIENCES CARDS -->
+<section style="background:var(--charcoal-mid);padding:8rem 0;position:relative;">
+  <div class="culture-pattern"></div>
+  <div class="container" style="position:relative;z-index:2;">
+    <div class="text-center" data-aos="fade-up" style="margin-bottom:4rem;">
+      <div class="section-eyebrow">Cultural Experiences</div>
+      <h2 class="section-title">Live the <em>Traditions</em></h2>
+    </div>
+    <div class="grid-3" data-aos="fade-up">
+      <div class="culture-card">
+        <span class="culture-icon">💃</span>
+        <div class="culture-title">Adumu — The Jumping Dance</div>
+        <p class="culture-text">The iconic Maasai jumping ceremony where young warriors compete by leaping as high as possible while the community chants. Visitors are invited to join — prepare to feel the ancient rhythm.</p>
+      </div>
+      <div class="culture-card">
+        <span class="culture-icon">🪵</span>
+        <div class="culture-title">Maasai Fire Making</div>
+        <p class="culture-text">Learn the sacred Maasai technique of creating fire by rubbing two sticks together — a skill that connects you directly to thousands of years of human survival in the African bush.</p>
+      </div>
+      <div class="culture-card">
+        <span class="culture-icon">🎶</span>
+        <div class="culture-title">Oral Storytelling</div>
+        <p class="culture-text">Gather around the evening fire as Maasai elders share the ancient legends, creation stories, and wisdom of their people — passed down through generations without written language.</p>
+      </div>
+      <div class="culture-card">
+        <span class="culture-icon">📿</span>
+        <div class="culture-title">Beadwork & Jewelry</div>
+        <p class="culture-text">Maasai women are master beadworkers. Watch them create intricate beaded jewelry that tells stories of age, status, and beauty — and try creating a piece yourself alongside them.</p>
+      </div>
+      <div class="culture-card">
+        <span class="culture-icon">⚔️</span>
+        <div class="culture-title">Warrior Training</div>
+        <p class="culture-text">Train like a Maasai warrior. Learn spear throwing, shield work, and the mental discipline of the Moran — the fearless warrior class who protect their communities.</p>
+      </div>
+      <div class="culture-card">
+        <span class="culture-icon">🏡</span>
+        <div class="culture-title">Enkang Village Visit</div>
+        <p class="culture-text">Walk through a traditional Maasai enkang (village enclosure) — see how homes are built from mud and dung, meet women and children, and experience daily Maasai life up close.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- IMMERSIVE PARALLAX -->
+<section class="immersive-section">
+  <div class="parallax-overlay"></div>
+  <div class="container" style="position:relative;z-index:2;">
+    <div style="max-width:700px;" data-aos="fade-up">
+      <div class="section-eyebrow">Maasai Wisdom</div>
+      <h2 class="section-title" style="font-size:clamp(2rem,4.5vw,3.5rem);">
+        "The land is the <em>mother</em> — it feeds us, teaches us, and holds us when we are gone."
+      </h2>
+      <p style="font-size:1rem;line-height:1.75;color:var(--sand);margin-top:1.5rem;">— Maasai Elder, Maji Moto</p>
+    </div>
+  </div>
+</section>
+
+<!-- MAASAI TRADITIONS FACTS -->
+<section style="background:var(--charcoal);padding:8rem 0;">
+  <div class="container">
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:5rem;align-items:start;">
+      <div data-aos="fade-right">
+        <div class="section-eyebrow">Cultural Knowledge</div>
+        <h2 class="section-title">Understanding <em>Maasai</em> Life</h2>
+        <div class="divider"></div>
+        <div class="maasai-fact">
+          <div class="maasai-fact-title">The Shuka</div>
+          <p class="maasai-fact-text">The iconic red cloth draped by Maasai men is called the shuka. The colour red symbolises bravery, strength, and the blood of their cattle — the cornerstone of Maasai wealth and culture.</p>
+        </div>
+        <div class="maasai-fact">
+          <div class="maasai-fact-title">Age-Grade System</div>
+          <p class="maasai-fact-text">Maasai society is organised around age-grades — from junior warriors (Moran) to senior elders. Each grade has distinct roles, responsibilities, and privileges within the community.</p>
+        </div>
+        <div class="maasai-fact">
+          <div class="maasai-fact-title">Cattle Culture</div>
+          <p class="maasai-fact-text">To the Maasai, cattle are sacred — a measure of wealth, status, and spiritual connection. The Maasai believe Ngai (God) gave all cattle on Earth to the Maasai people.</p>
+        </div>
+        <div class="maasai-fact">
+          <div class="maasai-fact-title">Nature & Harmony</div>
+          <p class="maasai-fact-text">Traditional Maasai land practices reflect a deep ecological wisdom. The Mara's wildlife thrives partly because of centuries of Maasai stewardship and peaceful coexistence.</p>
+        </div>
+      </div>
+      <div data-aos="fade-left" data-aos-delay="200">
+        <div class="tradition-grid">
+          <div class="tradition-item">
+            <span class="tradition-icon">🔴</span>
+            <div><div class="tradition-title">Red Shuka</div><div class="tradition-text">Symbol of bravery and connection to the land</div></div>
+          </div>
+          <div class="tradition-item">
+            <span class="tradition-icon">🐄</span>
+            <div><div class="tradition-title">Sacred Cattle</div><div class="tradition-text">The heartbeat of Maasai society and wealth</div></div>
+          </div>
+          <div class="tradition-item">
+            <span class="tradition-icon">📿</span>
+            <div><div class="tradition-title">Beaded Jewelry</div><div class="tradition-text">Intricate art that communicates identity and status</div></div>
+          </div>
+          <div class="tradition-item">
+            <span class="tradition-icon">⛺</span>
+            <div><div class="tradition-title">Enkang</div><div class="tradition-text">The circular family homestead built by women</div></div>
+          </div>
+          <div class="tradition-item">
+            <span class="tradition-icon">🌙</span>
+            <div><div class="tradition-title">Night Ceremonies</div><div class="tradition-text">Firelit dances that connect community and cosmos</div></div>
+          </div>
+          <div class="tradition-item">
+            <span class="tradition-icon">🌿</span>
+            <div><div class="tradition-title">Herbal Medicine</div><div class="tradition-text">Ancient plant knowledge passed from elders</div></div>
+          </div>
+        </div>
+        <div style="margin-top:2rem;text-align:center;">
+          <a href="#" class="btn btn-primary" data-book>Experience This Culture →</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section style="background:var(--brown-dark);padding:6rem 0;text-align:center;">
+  <div class="container" data-aos="zoom-in">
+    <div class="section-eyebrow" style="justify-content:center;">An Invitation</div>
+    <h2 class="section-title">The Maasai Welcome <em>You</em></h2>
+    <p style="font-size:1rem;color:var(--sand);max-width:520px;margin:0 auto 2rem;line-height:1.7;">Come not as a tourist, but as a guest. Come to listen, to learn, and to share. The Maasai Mara has been waiting for you.</p>
+    <div style="display:flex;gap:1rem;justify-content:center;flex-wrap:wrap;">
+      <a href="#" class="btn btn-primary" data-book>🏺 Book Cultural Experience</a>
+      <a href="community.html" class="btn btn-outline">Support Our Community</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">        <div><img class="footer-logo-img" src="images/logo.svg" alt="Olepolos Campsite Logo"></div>
+        <div class="footer-logo-sub">Maji Moto · Maasai Mara · Kenya</div><p>Authentic eco-tourism in the heart of Maji Moto, Maasai Mara.</p><div class="footer-social"><a href="#">f</a><a href="#">ig</a><a href="#">ta</a><a href="https://wa.me/254725259186">wa</a></div></div>
+      <div class="footer-col"><h4>Explore</h4><ul><li><a href="about.html">Our Story</a></li><li><a href="experiences.html">Experiences</a></li><li><a href="accommodation.html">Accommodation</a></li><li><a href="walking-safaris.html">Walking Safaris</a></li><li><a href="trekking.html">Trekking</a></li></ul></div>
+      <div class="footer-col"><h4>Plan</h4><ul><li><a href="pricing.html">Pricing</a></li><li><a href="transport.html">Transport</a></li><li><a href="gallery.html">Gallery</a></li><li><a href="booking.html">Book Now</a></li><li><a href="contact.html">Contact</a></li></ul></div>
+      <div class="footer-col"><h4>Contact</h4><div class="footer-contact-item"><span class="footer-contact-icon">📍</span><p>Maji Moto, Maasai Mara, Kenya</p></div><div class="footer-contact-item"><span class="footer-contact-icon">📞</span><p><a href="tel:+254725259186">+254 725 259186</a></p></div><div class="footer-contact-item"><span class="footer-contact-icon">✉️</span><p><a href="mailto:olepoloscampsite@gmail.com">olepoloscampsite@gmail.com</a></p></div></div>
+    </div>
+        <div class="footer-bottom">
+      <p>© 2025 Olepolos Campsite. All rights reserved. Maji Moto, Maasai Mara, Kenya.</p>
+      <div class="footer-powered">Powered by <a href="https://meitatech.co.ke" target="_blank">MeitaTech Solutions</a></div>
+      <div class="footer-bottom-links">
+        <a href="#">Privacy</a>
+        <a href="#">Terms</a>
+        <a href="contact.html">Contact</a>
+      </div>
+    </div>
+  </div>
+</footer>
+<a href="https://wa.me/254725259186?text=Hello%20Olepolos%20Campsite%2C%20I%20would%20like%20to%20experience%20Maasai%20culture." class="whatsapp-float" target="_blank"><svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg></a>
+<button class="theme-toggle">☀️</button>
+<div class="modal-overlay" id="bookingModal"><div class="modal"><button class="modal-close">✕</button><div class="modal-eyebrow">Cultural Experience</div><h2 class="modal-title">Book Maasai Culture</h2><p class="modal-sub">Continue your booking on WhatsApp.</p><form id="bookingForm"><div class="form-row"><div class="form-group"><label class="form-label">Name</label><input class="form-input" name="name" type="text" placeholder="Your name" required></div><div class="form-group"><label class="form-label">Country</label><input class="form-input" name="country" type="text" placeholder="Your country" required></div></div><div class="form-row"><div class="form-group"><label class="form-label">Date</label><input class="form-input" name="checkin" type="date" required></div><div class="form-group"><label class="form-label">Guests</label><input class="form-input" name="guests" type="number" min="1" placeholder="2" required></div></div><input name="checkout" type="hidden" value="N/A"><input name="experience" type="hidden" value="Maasai Cultural Experience"><button type="submit" class="btn btn-primary" style="width:100%;justify-content:center;margin-top:0.5rem;">💬 Continue To WhatsApp</button></form></div></div>
+<script src="js/main.js"></script>
+</body></html>

@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Community | Olepolos Campsite — Supporting Maasai Women & Local Families</title>
+  <meta name="description" content="Olepolos Campsite supports Maasai women artisans, community schools, and cultural preservation in Maji Moto. Shop handmade Maasai beadwork and crafts.">
+  <link rel="stylesheet" href="css/styles.css">
+  <style>
+    .hero-community { background-image: url('images/IMG-20260525-WA0083.jpg'); }
+    .bead-product {
+      background: rgba(255,255,255,0.03);
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: var(--radius-xl); overflow: hidden;
+      transition: var(--transition);
+    }
+    .bead-product:hover { border-color: rgba(201,151,58,0.35); transform: translateY(-8px); box-shadow: var(--shadow-gold); }
+    .bead-product-img {
+      width: 100%; height: 240px; object-fit: cover;
+      transition: transform 0.6s ease;
+    }
+    .bead-product:hover .bead-product-img { transform: scale(1.05); }
+    .bead-product-img-wrap { overflow: hidden; position: relative; }
+    .bead-product-badge {
+      position: absolute; top: 1rem; left: 1rem;
+      background: linear-gradient(135deg, var(--sunset), var(--gold));
+      color: white; border-radius: 20px;
+      padding: 0.3rem 0.9rem;
+      font-family: var(--font-accent); font-size: 0.6rem;
+      letter-spacing: 0.15em; text-transform: uppercase; font-weight: 600;
+    }
+    .bead-product-body { padding: 1.75rem; }
+    .bead-product-name { font-family: var(--font-heading); font-size: 1.25rem; color: var(--ivory); font-weight: 600; margin-bottom: 0.4rem; }
+    .bead-product-maker { font-family: var(--font-accent); font-size: 0.65rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--gold); margin-bottom: 0.6rem; }
+    .bead-product-desc { font-size: 0.875rem; line-height: 1.65; color: var(--sand); margin-bottom: 1.25rem; }
+    .impact-stat {
+      text-align: center; padding: 2.5rem;
+      background: rgba(255,255,255,0.03);
+      border: 1px solid rgba(255,255,255,0.07);
+      border-radius: var(--radius-xl);
+      transition: var(--transition);
+    }
+    .impact-stat:hover { border-color: rgba(201,151,58,0.3); transform: translateY(-4px); }
+    .impact-icon { font-size: 2.5rem; display: block; margin-bottom: 1rem; }
+    .impact-num { font-family: var(--font-display); font-size: 2.8rem; color: var(--gold); font-weight: 700; line-height: 1; display: block; }
+    .impact-label { font-family: var(--font-accent); font-size: 0.7rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--sand); margin-top: 0.4rem; display: block; }
+    .woman-story {
+      background: rgba(255,255,255,0.03);
+      border: 1px solid rgba(255,255,255,0.07);
+      border-radius: var(--radius-xl); overflow: hidden;
+      display: grid; grid-template-columns: 200px 1fr;
+      transition: var(--transition);
+    }
+    .woman-story:hover { border-color: rgba(201,151,58,0.3); }
+    .woman-story-img { width: 100%; height: 100%; object-fit: cover; min-height: 200px; }
+    .woman-story-body { padding: 2rem; }
+    .woman-story-quote { font-size: 0.95rem; line-height: 1.8; color: var(--sand-light); font-style: italic; margin-bottom: 1.25rem; }
+    .woman-story-name { font-family: var(--font-heading); font-size: 1.1rem; color: var(--ivory); font-weight: 600; }
+    .woman-story-role { font-size: 0.78rem; color: var(--gold); font-family: var(--font-accent); letter-spacing: 0.15em; text-transform: uppercase; }
+    .pledge-box {
+      background: linear-gradient(135deg, rgba(232,101,10,0.1), rgba(201,151,58,0.08));
+      border: 1px solid rgba(201,151,58,0.25);
+      border-radius: var(--radius-xl); padding: 3rem;
+    }
+    .pledge-item { display: flex; gap: 1rem; align-items: flex-start; margin-bottom: 1.5rem; }
+    .pledge-icon { width: 40px; height: 40px; border-radius: 50%; background: linear-gradient(135deg, var(--sunset), var(--gold)); display: flex; align-items: center; justify-content: center; font-size: 1rem; flex-shrink: 0; }
+    .pledge-text { font-size: 0.9rem; line-height: 1.7; color: var(--sand-light); }
+    .pledge-text strong { color: var(--ivory); display: block; margin-bottom: 0.2rem; font-family: var(--font-heading); font-size: 1rem; }
+    @media(max-width:768px) { .woman-story { grid-template-columns: 1fr; } .woman-story-img { min-height: 200px; } }
+  </style>
+</head>
+<body>
+<div class="scroll-progress"></div>
+<nav class="navbar scrolled" id="navbar">
+  <a href="index.html" class="nav-logo">
+    <img src="images/logo.svg" alt="Olepolos Campsite Logo">
+  </a>
+  <div class="nav-links">
+    <a href="index.html">Home</a><a href="about.html">About</a><a href="experiences.html">Experiences</a>
+    <a href="accommodation.html">Stay</a><a href="walking-safaris.html">Safaris</a>
+    <a href="gallery.html">Gallery</a><a href="pricing.html">Pricing</a><a href="contact.html">Contact</a>
+    <a href="#" class="nav-cta" data-book>Book Now</a>
+  </div>
+  <div class="nav-hamburger" onclick="openMenu()"><span></span><span></span><span></span></div>
+</nav>
+<div class="nav-mobile-menu"><span class="nav-close">✕</span>
+  <a href="index.html">Home</a><a href="about.html">About</a><a href="experiences.html">Experiences</a>
+  <a href="accommodation.html">Accommodation</a><a href="walking-safaris.html">Walking Safaris</a>
+  <a href="trekking.html">Trekking</a><a href="maasai-culture.html">Maasai Culture</a>
+  <a href="gallery.html">Gallery</a><a href="pricing.html">Pricing</a>
+  <a href="transport.html">Transport</a><a href="community.html">Community</a>
+  <a href="contact.html">Contact</a><a href="booking.html" style="color:var(--gold);">📅 Book Now</a>
+</div>
+<div class="nav-overlay"></div>
+
+<section class="page-hero hero-community">
+  <div class="page-hero-content container">
+    <div class="breadcrumb"><a href="index.html">Home</a><span>/</span>Community</div>
+    <div class="section-eyebrow">People & Purpose</div>
+    <h1 class="section-title" style="font-size:clamp(2.5rem,6vw,4.5rem);">Our <em>Community</em></h1>
+    <p style="font-size:1.05rem;color:var(--sand-light);max-width:560px;line-height:1.7;">When you visit Olepolos, you directly empower Maasai women, support local families, and invest in the preservation of one of humanity's greatest living cultures.</p>
+  </div>
+</section>
+
+<!-- MISSION INTRO -->
+<section style="background:var(--charcoal);padding:8rem 0;">
+  <div class="container">
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:5rem;align-items:center;">
+      <div data-aos="fade-right">
+        <div class="section-eyebrow">Community First</div>
+        <h2 class="section-title">Tourism That <em>Gives Back</em></h2>
+        <div class="divider"></div>
+        <p class="section-subtitle">At Olepolos, we believe responsible tourism isn't a policy — it's a way of life. Every booking you make directly benefits the Maji Moto community in real, tangible ways.</p>
+        <br>
+        <p style="font-size:0.9rem;line-height:1.85;color:var(--sand);margin-bottom:2rem;">Our campsite is owned and operated by a local Maasai family. Our guides are community members. Our food is sourced locally. Our beadwork is crafted by local women. The community fee on every safari goes directly into a fund that supports schools, healthcare, and wildlife conservation.</p>
+        <div class="include-list">
+          <div class="include-item"><span class="include-icon">👩</span>Women artisans earn directly from bead shop sales</div>
+          <div class="include-item"><span class="include-icon">📚</span>Community fee supports local school programmes</div>
+          <div class="include-item"><span class="include-icon">🦁</span>Conservation fees protect Mara wildlife corridors</div>
+          <div class="include-item"><span class="include-icon">🏡</span>100% of revenue stays within the Maji Moto community</div>
+        </div>
+      </div>
+      <div data-aos="fade-left" data-aos-delay="200">
+        <img src="images/IMG-20260525-WA0083.jpg" alt="Maasai Community" style="width:100%;height:500px;object-fit:cover;border-radius:var(--radius-xl);box-shadow:var(--shadow-lg);">
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- IMPACT STATS -->
+<section style="background:var(--brown-dark);padding:6rem 0;">
+  <div class="container">
+    <div class="text-center" data-aos="fade-up" style="margin-bottom:3rem;">
+      <div class="section-eyebrow">Our Impact</div>
+      <h2 class="section-title" style="font-size:2.5rem;">Numbers That <em>Matter</em></h2>
+    </div>
+    <div class="grid-4" data-aos="fade-up">
+      <div class="impact-stat">
+        <span class="impact-icon">👩‍🎨</span>
+        <span class="impact-num" data-target="25" data-suffix="+">0+</span>
+        <span class="impact-label">Women Artisans Supported</span>
+      </div>
+      <div class="impact-stat">
+        <span class="impact-icon">👨‍👩‍👧‍👦</span>
+        <span class="impact-num" data-target="50" data-suffix="+">0+</span>
+        <span class="impact-label">Local Families Benefiting</span>
+      </div>
+      <div class="impact-stat">
+        <span class="impact-icon">📚</span>
+        <span class="impact-num" data-target="1" data-suffix="">0</span>
+        <span class="impact-label">Community School Supported</span>
+      </div>
+      <div class="impact-stat">
+        <span class="impact-icon">🦁</span>
+        <span class="impact-num" data-target="100" data-suffix="%">0%</span>
+        <span class="impact-label">Revenue Stays Local</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MAASAI BEAD SHOP -->
+<section style="background:var(--charcoal-mid);padding:8rem 0;">
+  <div class="container">
+    <div class="text-center" data-aos="fade-up" style="margin-bottom:4rem;">
+      <div class="section-eyebrow">Shop With Purpose</div>
+      <h2 class="section-title">The Maasai <em>Bead Shop</em></h2>
+      <p class="section-subtitle">Every piece is handcrafted by Maasai women in Maji Moto using traditional techniques passed down through generations. When you buy, you empower directly.</p>
+    </div>
+    <div class="grid-3" data-aos="fade-up">
+      <div class="bead-product" data-tilt>
+        <div class="bead-product-img-wrap">
+          <img class="bead-product-img" src="images/IMG-20260525-WA0096.jpg" alt="Maasai Beaded Necklace" loading="lazy">
+          <div class="bead-product-badge">🔴 Handmade</div>
+        </div>
+        <div class="bead-product-body">
+          <div class="bead-product-maker">By Maji Moto Women's Group</div>
+          <div class="bead-product-name">Maasai Ceremony Necklace</div>
+          <p class="bead-product-desc">Intricate multi-layered beaded necklace worn during Maasai ceremonies. Each colour tells a story of identity, age, and status within the community.</p>
+          <a href="https://wa.me/254725259186?text=Hello%2C%20I%20am%20interested%20in%20purchasing%20Maasai%20beadwork%20from%20the%20Olepolos%20Bead%20Shop." class="btn btn-outline" style="width:100%;justify-content:center;padding:0.75rem;" target="_blank">💬 Enquire to Buy</a>
+        </div>
+      </div>
+      <div class="bead-product" data-tilt>
+        <div class="bead-product-img-wrap">
+          <img class="bead-product-img" src="images/IMG-20260525-WA0104.jpg" alt="Maasai Bracelet" loading="lazy">
+          <div class="bead-product-badge">✅ Ethically Made</div>
+        </div>
+        <div class="bead-product-body">
+          <div class="bead-product-maker">By Nashipai Bead Collective</div>
+          <div class="bead-product-name">Warrior Beaded Bracelet</div>
+          <p class="bead-product-desc">Worn by Maasai warriors as a symbol of strength and tribal affiliation. Available in traditional red/white/blue warrior patterns.</p>
+          <a href="https://wa.me/254725259186?text=Hello%2C%20I%20am%20interested%20in%20purchasing%20Maasai%20beadwork." class="btn btn-outline" style="width:100%;justify-content:center;padding:0.75rem;" target="_blank">💬 Enquire to Buy</a>
+        </div>
+      </div>
+      <div class="bead-product" data-tilt>
+        <div class="bead-product-img-wrap">
+          <img class="bead-product-img" src="images/IMG-20260525-WA0073.jpg" alt="Maasai Earrings" loading="lazy">
+          <div class="bead-product-badge">🌍 Fair Trade</div>
+        </div>
+        <div class="bead-product-body">
+          <div class="bead-product-maker">By Maji Moto Women's Group</div>
+          <div class="bead-product-name">Traditional Maasai Earrings</div>
+          <p class="bead-product-desc">Delicate beaded earrings in the classic Maasai geometric patterns. Lightweight, colourful, and a beautiful way to carry a piece of Maasai culture home.</p>
+          <a href="https://wa.me/254725259186?text=Hello%2C%20I%20am%20interested%20in%20purchasing%20Maasai%20beadwork." class="btn btn-outline" style="width:100%;justify-content:center;padding:0.75rem;" target="_blank">💬 Enquire to Buy</a>
+        </div>
+      </div>
+    </div>
+    <div style="text-align:center;margin-top:3rem;" data-aos="fade-up">
+      <a href="https://wa.me/254725259186?text=Hello%20Olepolos%20Campsite%2C%20I%20would%20like%20to%20enquire%20about%20the%20Maasai%20Bead%20Shop." class="btn btn-primary" target="_blank">💬 Contact Bead Shop via WhatsApp</a>
+    </div>
+  </div>
+</section>
+
+<!-- WOMEN STORIES -->
+<section style="background:var(--charcoal);padding:8rem 0;">
+  <div class="container">
+    <div class="text-center" data-aos="fade-up" style="margin-bottom:4rem;">
+      <div class="section-eyebrow">Voices of Maji Moto</div>
+      <h2 class="section-title">The <em>Women</em> Behind the Craft</h2>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:2rem;" data-aos="fade-up">
+      <div class="woman-story">
+        <img src="images/IMG-20260525-WA0076.jpg" alt="Maasai Woman Artisan" class="woman-story-img" loading="lazy">
+        <div class="woman-story-body">
+          <p class="woman-story-quote">"The beads I make carry the stories of my grandmother, and her grandmother before her. When a visitor wears my work in their country, our culture travels with them. It is a way our people touch the whole world."</p>
+          <div class="woman-story-name">Nashipai Ntimama</div>
+          <div class="woman-story-role">Lead Artisan, Maji Moto Women's Group</div>
+        </div>
+      </div>
+      <div class="woman-story">
+        <img src="images/IMG-20260525-WA0090.jpg" alt="Maasai Community" class="woman-story-img" loading="lazy">
+        <div class="woman-story-body">
+          <p class="woman-story-quote">"Tourism has changed our community. My children now attend school because of the income I earn from my beadwork. The visitors from Europe and America — they ask us questions, they want to understand. This gives us great pride."</p>
+          <div class="woman-story-name">Saitoti's Wife, Mama Keserian</div>
+          <div class="woman-story-role">Community Elder & Beadwork Trainer</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- OUR PLEDGE -->
+<section style="background:var(--charcoal-mid);padding:8rem 0;">
+  <div class="container">
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:5rem;align-items:center;">
+      <div data-aos="fade-right">
+        <div class="section-eyebrow">Our Commitment</div>
+        <h2 class="section-title">The Olepolos <em>Pledge</em></h2>
+        <p style="font-size:0.95rem;line-height:1.8;color:var(--sand);margin-bottom:2rem;">We make four core commitments to the Maji Moto community and to every guest who visits us:</p>
+        <div class="pledge-box">
+          <div class="pledge-item">
+            <div class="pledge-icon">🌿</div>
+            <div class="pledge-text"><strong>Environmental Stewardship</strong>We minimise our environmental impact through waste reduction, solar energy, and responsible land use practices that protect the Mara ecosystem.</div>
+          </div>
+          <div class="pledge-item">
+            <div class="pledge-icon">👩</div>
+            <div class="pledge-text"><strong>Women's Empowerment</strong>We ensure Maasai women have a direct platform to earn income, share their skills, and achieve financial independence through the bead shop and cultural programmes.</div>
+          </div>
+          <div class="pledge-item">
+            <div class="pledge-icon">📚</div>
+            <div class="pledge-text"><strong>Education Support</strong>A portion of every booking contributes to supporting the local community school — providing materials, uniforms, and resources for the children of Maji Moto.</div>
+          </div>
+          <div class="pledge-item" style="margin-bottom:0;">
+            <div class="pledge-icon">🦁</div>
+            <div class="pledge-text"><strong>Wildlife Conservation</strong>Community safari fees go directly to supporting human-wildlife coexistence programmes, protecting migration corridors, and anti-poaching efforts in the Mara.</div>
+          </div>
+        </div>
+      </div>
+      <div data-aos="fade-left" data-aos-delay="200">
+        <img src="images/IMG-20260525-WA0080.jpg" alt="Maasai Community Olepolos" style="width:100%;height:520px;object-fit:cover;border-radius:var(--radius-xl);box-shadow:var(--shadow-lg);">
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section style="background:linear-gradient(135deg,var(--sunset),var(--gold));padding:6rem 0;text-align:center;">
+  <div class="container" data-aos="zoom-in">
+    <h2 style="font-family:var(--font-heading);font-size:clamp(2rem,4vw,3.5rem);color:white;font-weight:700;margin-bottom:1.5rem;line-height:1.2;">Visit Olepolos.<br>Change a Life.</h2>
+    <p style="font-size:1.05rem;color:rgba(255,255,255,0.85);max-width:480px;margin:0 auto 2rem;line-height:1.7;">Your adventure funds futures. Book your stay and become part of the Maji Moto story.</p>
+    <div style="display:flex;gap:1rem;justify-content:center;flex-wrap:wrap;">
+      <a href="#" class="btn btn-white" data-book>🦁 Book Your Visit</a>
+      <a href="https://wa.me/254725259186?text=Hello%2C%20I%20would%20like%20to%20support%20the%20Olepolos%20community." class="btn" style="border:2px solid white;color:white;background:transparent;padding:1rem 2.4rem;border-radius:50px;font-family:var(--font-accent);font-size:0.75rem;letter-spacing:0.2em;text-transform:uppercase;font-weight:600;" target="_blank">💬 Support Directly</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">        <div><img class="footer-logo-img" src="images/logo.svg" alt="Olepolos Campsite Logo"></div>
+        <div class="footer-logo-sub">Maji Moto · Maasai Mara · Kenya</div><p>Authentic eco-tourism in the heart of Maji Moto, Maasai Mara.</p><div class="footer-social"><a href="#">f</a><a href="#">ig</a><a href="#">ta</a><a href="https://wa.me/254725259186">wa</a></div></div>
+      <div class="footer-col"><h4>Explore</h4><ul><li><a href="about.html">Our Story</a></li><li><a href="experiences.html">Experiences</a></li><li><a href="accommodation.html">Accommodation</a></li><li><a href="walking-safaris.html">Walking Safaris</a></li><li><a href="trekking.html">Trekking</a></li></ul></div>
+      <div class="footer-col"><h4>Plan</h4><ul><li><a href="pricing.html">Pricing</a></li><li><a href="transport.html">Transport</a></li><li><a href="gallery.html">Gallery</a></li><li><a href="booking.html">Book Now</a></li><li><a href="contact.html">Contact</a></li></ul></div>
+      <div class="footer-col"><h4>Contact</h4><div class="footer-contact-item"><span class="footer-contact-icon">📍</span><p>Maji Moto, Maasai Mara, Kenya</p></div><div class="footer-contact-item"><span class="footer-contact-icon">📞</span><p><a href="tel:+254725259186">+254 725 259186</a></p></div><div class="footer-contact-item"><span class="footer-contact-icon">✉️</span><p><a href="mailto:olepoloscampsite@gmail.com">olepoloscampsite@gmail.com</a></p></div></div>
+    </div>
+        <div class="footer-bottom">
+      <p>© 2025 Olepolos Campsite. All rights reserved. Maji Moto, Maasai Mara, Kenya.</p>
+      <div class="footer-powered">Powered by <a href="https://meitatech.co.ke" target="_blank">MeitaTech Solutions</a></div>
+      <div class="footer-bottom-links">
+        <a href="#">Privacy</a>
+        <a href="#">Terms</a>
+        <a href="contact.html">Contact</a>
+      </div>
+    </div>
+  </div>
+</footer>
+<a href="https://wa.me/254725259186?text=Hello%20Olepolos%20Campsite%2C%20I%20would%20like%20to%20inquire%20about%20the%20community%20and%20bead%20shop." class="whatsapp-float" target="_blank"><svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg></a>
+<button class="theme-toggle">☀️</button>
+<div class="modal-overlay" id="bookingModal"><div class="modal"><button class="modal-close">✕</button><div class="modal-eyebrow">Reserve Your Spot</div><h2 class="modal-title">Book Your Visit</h2><p class="modal-sub">Your visit directly supports the Maji Moto community.</p><form id="bookingForm"><div class="form-row"><div class="form-group"><label class="form-label">Name</label><input class="form-input" name="name" type="text" placeholder="Your name" required></div><div class="form-group"><label class="form-label">Country</label><input class="form-input" name="country" type="text" placeholder="Your country" required></div></div><div class="form-row"><div class="form-group"><label class="form-label">Check-in</label><input class="form-input" name="checkin" type="date" required></div><div class="form-group"><label class="form-label">Check-out</label><input class="form-input" name="checkout" type="date" required></div></div><div class="form-row"><div class="form-group"><label class="form-label">Guests</label><input class="form-input" name="guests" type="number" min="1" placeholder="2" required></div><div class="form-group"><label class="form-label">Experience</label><select class="form-select" name="experience" required><option value="">Select</option><option>Full Board Accommodation</option><option>Walking Safari</option><option>Cultural Experience</option><option>Multiple Experiences</option></select></div></div><button type="submit" class="btn btn-primary" style="width:100%;justify-content:center;margin-top:0.5rem;">💬 Continue To WhatsApp</button></form></div></div>
+<script src="js/main.js"></script>
+</body></html>

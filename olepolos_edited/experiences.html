@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Experiences | Olepolos Campsite — Safaris, Culture & Adventures</title>
+  <meta name="description" content="Discover all experiences at Olepolos Campsite — walking safaris, Maasai warrior training, fire-making, goat roasting, campfire storytelling, night game drives and more.">
+  <link rel="stylesheet" href="css/styles.css">
+  <style>
+    .hero-experiences { background-image: url('images/IMG-20260525-WA0086.jpg'); }
+    .exp-big-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:1.5rem; margin-top:4rem; }
+    .exp-big-card {
+      position:relative; border-radius:var(--radius-xl); overflow:hidden;
+      transition:var(--transition); cursor:pointer;
+    }
+    .exp-big-card.tall { grid-row:span 2; min-height:560px; }
+    .exp-big-card.wide { grid-column:span 2; }
+    .exp-big-card img {
+      width:100%; height:100%; min-height:260px;
+      object-fit:cover; transition:transform 0.8s ease;
+    }
+    .exp-big-card:hover img { transform:scale(1.07); }
+    .exp-big-overlay {
+      position:absolute; inset:0;
+      background:linear-gradient(to top, rgba(26,20,16,0.95) 35%, rgba(26,20,16,0.2) 80%);
+    }
+    .exp-big-card:hover .exp-big-overlay { background:linear-gradient(to top, rgba(26,20,16,0.98) 45%, rgba(26,20,16,0.4) 100%); }
+    .exp-big-content { position:absolute; bottom:0; left:0; right:0; padding:2rem; }
+    .exp-big-icon { font-size:2rem; display:block; margin-bottom:0.5rem; }
+    .exp-big-title { font-family:var(--font-heading); font-size:1.6rem; color:var(--ivory); font-weight:700; margin-bottom:0.5rem; }
+    .exp-big-text { font-size:0.875rem; color:var(--sand); line-height:1.65; max-height:0; overflow:hidden; transition:max-height 0.5s ease; }
+    .exp-big-card:hover .exp-big-text { max-height:120px; }
+    .exp-price { display:inline-block; margin-top:0.75rem; font-family:var(--font-display); font-size:1.1rem; color:var(--gold); }
+    .highlight-band { background:linear-gradient(135deg,var(--sunset),var(--gold)); padding:5rem 0; }
+    @media(max-width:900px) { .exp-big-grid { grid-template-columns:1fr 1fr; } .exp-big-card.wide { grid-column:span 1; } }
+    @media(max-width:580px) { .exp-big-grid { grid-template-columns:1fr; } .exp-big-card.tall { min-height:320px; } }
+  </style>
+</head>
+<body>
+<div class="scroll-progress"></div>
+<nav class="navbar scrolled" id="navbar">
+  <a href="index.html" class="nav-logo">
+    <img src="images/logo.svg" alt="Olepolos Campsite Logo">
+  </a>
+  <div class="nav-links">
+    <a href="index.html">Home</a><a href="about.html">About</a>
+    <a href="experiences.html" class="active">Experiences</a><a href="accommodation.html">Stay</a>
+    <a href="walking-safaris.html">Safaris</a><a href="gallery.html">Gallery</a>
+    <a href="pricing.html">Pricing</a><a href="contact.html">Contact</a>
+    <a href="#" class="nav-cta" data-book>Book Now</a>
+  </div>
+  <div class="nav-hamburger" onclick="openMenu()"><span></span><span></span><span></span></div>
+</nav>
+<div class="nav-mobile-menu"><span class="nav-close">✕</span>
+  <a href="index.html">Home</a><a href="about.html">About</a><a href="experiences.html">Experiences</a>
+  <a href="accommodation.html">Accommodation</a><a href="walking-safaris.html">Walking Safaris</a>
+  <a href="trekking.html">Trekking</a><a href="maasai-culture.html">Maasai Culture</a>
+  <a href="gallery.html">Gallery</a><a href="pricing.html">Pricing</a>
+  <a href="transport.html">Transport</a><a href="community.html">Community</a>
+  <a href="contact.html">Contact</a><a href="booking.html" style="color:var(--gold);">📅 Book Now</a>
+</div>
+<div class="nav-overlay"></div>
+
+<section class="page-hero hero-experiences">
+  <div class="page-hero-content container">
+    <div class="breadcrumb"><a href="index.html">Home</a><span>/</span>Experiences</div>
+    <div class="section-eyebrow">Your Adventure Menu</div>
+    <h1 class="section-title" style="font-size:clamp(2.5rem,6vw,4.5rem);">Unforgettable <em>Experiences</em></h1>
+    <p style="font-size:1.05rem;color:var(--sand-light);max-width:560px;line-height:1.7;">Every experience at Olepolos is a doorway into the real Africa — raw, magnificent, and life-changing.</p>
+  </div>
+</section>
+
+<!-- MAIN EXPERIENCES GRID -->
+<section style="background:var(--charcoal);padding:8rem 0;">
+  <div class="container">
+    <div class="text-center" data-aos="fade-up">
+      <div class="section-eyebrow">What We Offer</div>
+      <h2 class="section-title">Choose Your <em>Adventure</em></h2>
+      <p class="section-subtitle">From dawn to dusk, from grasslands to mountaintops — curate your perfect African story.</p>
+    </div>
+    <div class="exp-big-grid" data-aos="fade-up" data-aos-delay="200">
+      <div class="exp-big-card tall">
+        <img src="images/IMG-20260525-WA0099.jpg" alt="Family on Walking Safari" loading="lazy">
+        <div class="exp-big-overlay"></div>
+        <div class="exp-big-content">
+          <span class="exp-big-icon">🥾</span>
+          <div class="exp-big-title">Walking Safaris</div>
+          <p class="exp-big-text">Walk directly from camp into the wilderness. Expert Maasai trackers guide you through grasslands alive with lion, zebra, giraffe and more. An intimate wildlife encounter unlike any vehicle safari.</p>
+          <span class="exp-price">110 USD / 11,000 KES</span>
+          <a href="walking-safaris.html" class="btn btn-outline" style="margin-top:1rem;padding:0.5rem 1.2rem;font-size:0.65rem;">Learn More →</a>
+        </div>
+      </div>
+      <div class="exp-big-card">
+        <img src="images/IMG-20260525-WA0102.jpg" alt="Maasai Warrior Training" loading="lazy">
+        <div class="exp-big-overlay"></div>
+        <div class="exp-big-content">
+          <span class="exp-big-icon">⚔️</span>
+          <div class="exp-big-title">Maasai Warrior Training</div>
+          <p class="exp-big-text">Learn the ancient arts of the Maasai warrior — spear throwing, shield craft, and survival skills taught by genuine warriors.</p>
+        </div>
+      </div>
+      <div class="exp-big-card">
+        <img src="images/IMG-20260525-WA0088.jpg" alt="Traditional Dance" loading="lazy">
+        <div class="exp-big-overlay"></div>
+        <div class="exp-big-content">
+          <span class="exp-big-icon">💃</span>
+          <div class="exp-big-title">Traditional Maasai Dance</div>
+          <p class="exp-big-text">Participate in the iconic Maasai Adumu jumping dance ceremony — an unforgettable cultural celebration.</p>
+        </div>
+      </div>
+      <div class="exp-big-card wide">
+        <img src="images/IMG-20260525-WA0093.jpg" alt="Loita Hills Trekking" loading="lazy">
+        <div class="exp-big-overlay"></div>
+        <div class="exp-big-content">
+          <span class="exp-big-icon">🏔️</span>
+          <div class="exp-big-title">Loita Hills Trekking Expeditions</div>
+          <p class="exp-big-text">Multi-day wilderness expeditions through the spectacular Loita Hills and Nkurman escarpment — ancient Maasai territory untouched by mass tourism.</p>
+          <a href="trekking.html" class="btn btn-outline" style="margin-top:0.75rem;padding:0.5rem 1.2rem;font-size:0.65rem;">View Expeditions →</a>
+        </div>
+      </div>
+      <div class="exp-big-card">
+        <img src="images/IMG-20260525-WA0082.jpg" alt="Campfire Nights" loading="lazy">
+        <div class="exp-big-overlay"></div>
+        <div class="exp-big-content">
+          <span class="exp-big-icon">🔥</span>
+          <div class="exp-big-title">Campfire Nights</div>
+          <p class="exp-big-text">Gather under a sky of a million stars while Maasai elders share ancient stories around the crackling fire.</p>
+        </div>
+      </div>
+      <div class="exp-big-card">
+        <img src="images/IMG-20260525-WA0094.jpg" alt="Goat Roasting" loading="lazy">
+        <div class="exp-big-overlay"></div>
+        <div class="exp-big-content">
+          <span class="exp-big-icon">🐐</span>
+          <div class="exp-big-title">Goat Roasting Experience</div>
+          <p class="exp-big-text">A traditional Maasai celebration — whole goat roasted over open fire, shared communally with local families.</p>
+        </div>
+      </div>
+      <div class="exp-big-card">
+        <img src="images/IMG-20260525-WA0080.jpg" alt="Fire Making" loading="lazy">
+        <div class="exp-big-overlay"></div>
+        <div class="exp-big-content">
+          <span class="exp-big-icon">🪵</span>
+          <div class="exp-big-title">Maasai Fire Making</div>
+          <p class="exp-big-text">Learn the ancient Maasai technique of fire-starting using friction and natural materials — a sacred skill.</p>
+        </div>
+      </div>
+      <div class="exp-big-card">
+        <img src="images/IMG-20260525-WA0095.jpg" alt="Hot Springs" loading="lazy">
+        <div class="exp-big-overlay"></div>
+        <div class="exp-big-content">
+          <span class="exp-big-icon">♨️</span>
+          <div class="exp-big-title">Hot Springs Visit</div>
+          <p class="exp-big-text">Bathe in the natural geothermal springs of Maji Moto — one of East Africa's most hidden and magical wonders.</p>
+        </div>
+      </div>
+      <div class="exp-big-card wide">
+        <img src="images/IMG-20260525-WA0073.jpg" alt="Night Game Drive" loading="lazy">
+        <div class="exp-big-overlay"></div>
+        <div class="exp-big-content">
+          <span class="exp-big-icon">🌙</span>
+          <div class="exp-big-title">Night Game Drives & Wildlife Tracking</div>
+          <p class="exp-big-text">Experience the Maasai Mara after dark — spotlight drives searching for leopard, hyena, lion and the nocturnal creatures of the bush. A thrilling, entirely different Africa.</p>
+          <a href="#" class="btn btn-primary" data-book style="margin-top:0.75rem;padding:0.5rem 1.5rem;font-size:0.65rem;">Book Night Drive →</a>
+        </div>
+      </div>
+      <div class="exp-big-card">
+        <img src="images/IMG-20260525-WA0076.jpg" alt="Sunset Hikes" loading="lazy">
+        <div class="exp-big-overlay"></div>
+        <div class="exp-big-content">
+          <span class="exp-big-icon">🌅</span>
+          <div class="exp-big-title">Sunset Hikes</div>
+          <p class="exp-big-text">Hike to stunning viewpoints as the Mara sky explodes in orange and crimson — a photographer's dream.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- HIGHLIGHT BAND -->
+<section class="highlight-band">
+  <div class="container">
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:5rem;align-items:center;">
+      <div data-aos="fade-right">
+        <h2 style="font-family:var(--font-heading);font-size:clamp(2rem,4vw,3.5rem);color:white;font-weight:700;line-height:1.2;margin-bottom:1.5rem;">
+          Every Day is a<br>New <em style="font-style:italic;">Discovery</em>
+        </h2>
+        <p style="font-size:1rem;line-height:1.8;color:rgba(255,255,255,0.85);">No two days at Olepolos are the same. The Maasai Mara is alive — constantly evolving, surprising, and revealing new wonders. Our guides ensure every guest has a unique, personalised adventure.</p>
+      </div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:1.5rem;" data-aos="fade-left">
+        <div style="background:rgba(255,255,255,0.15);border-radius:var(--radius-lg);padding:1.5rem;backdrop-filter:blur(10px);">
+          <div style="font-size:2rem;margin-bottom:0.5rem;">🦁</div>
+          <div style="font-family:var(--font-heading);font-size:1.1rem;color:white;font-weight:600;margin-bottom:0.3rem;">Wildlife Tracking</div>
+          <div style="font-size:0.8rem;color:rgba(255,255,255,0.75);">Big Five territory — right from camp</div>
+        </div>
+        <div style="background:rgba(255,255,255,0.15);border-radius:var(--radius-lg);padding:1.5rem;backdrop-filter:blur(10px);">
+          <div style="font-size:2rem;margin-bottom:0.5rem;">🌿</div>
+          <div style="font-family:var(--font-heading);font-size:1.1rem;color:white;font-weight:600;margin-bottom:0.3rem;">Nature Walks</div>
+          <div style="font-size:0.8rem;color:rgba(255,255,255,0.75);">Medicinal plants, birdlife, ecology</div>
+        </div>
+        <div style="background:rgba(255,255,255,0.15);border-radius:var(--radius-lg);padding:1.5rem;backdrop-filter:blur(10px);">
+          <div style="font-size:2rem;margin-bottom:0.5rem;">📸</div>
+          <div style="font-family:var(--font-heading);font-size:1.1rem;color:white;font-weight:600;margin-bottom:0.3rem;">Photography Safaris</div>
+          <div style="font-size:0.8rem;color:rgba(255,255,255,0.75);">Iconic shots of Africa's wildest places</div>
+        </div>
+        <div style="background:rgba(255,255,255,0.15);border-radius:var(--radius-lg);padding:1.5rem;backdrop-filter:blur(10px);">
+          <div style="font-size:2rem;margin-bottom:0.5rem;">🥘</div>
+          <div style="font-family:var(--font-heading);font-size:1.1rem;color:white;font-weight:600;margin-bottom:0.3rem;">Bush Lunches</div>
+          <div style="font-size:0.8rem;color:rgba(255,255,255,0.75);">Picnic meals in the heart of the wild</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section style="background:var(--charcoal-mid);padding:6rem 0;text-align:center;">
+  <div class="container" data-aos="zoom-in">
+    <div class="section-eyebrow" style="justify-content:center;">Craft Your Perfect Trip</div>
+    <h2 class="section-title">Book Your <em>Experience</em></h2>
+    <p style="font-size:1rem;color:var(--sand);max-width:500px;margin:0 auto 2.5rem;line-height:1.7;">Choose one or combine multiple experiences for the ultimate Maasai Mara adventure.</p>
+    <div style="display:flex;gap:1rem;justify-content:center;flex-wrap:wrap;">
+      <a href="#" class="btn btn-primary" data-book>🦁 Book Now via WhatsApp</a>
+      <a href="pricing.html" class="btn btn-outline">View All Pricing</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">        <div><img class="footer-logo-img" src="images/logo.svg" alt="Olepolos Campsite Logo"></div>
+        <div class="footer-logo-sub">Maji Moto · Maasai Mara · Kenya</div><p>Authentic eco-tourism in the heart of Maji Moto, Maasai Mara.</p><div class="footer-social"><a href="#">f</a><a href="#">ig</a><a href="#">ta</a><a href="https://wa.me/254725259186">wa</a></div></div>
+      <div class="footer-col"><h4>Explore</h4><ul><li><a href="about.html">Our Story</a></li><li><a href="experiences.html">Experiences</a></li><li><a href="accommodation.html">Accommodation</a></li><li><a href="walking-safaris.html">Walking Safaris</a></li><li><a href="trekking.html">Trekking</a></li></ul></div>
+      <div class="footer-col"><h4>Plan</h4><ul><li><a href="pricing.html">Pricing</a></li><li><a href="transport.html">Transport</a></li><li><a href="gallery.html">Gallery</a></li><li><a href="booking.html">Book Now</a></li><li><a href="contact.html">Contact</a></li></ul></div>
+      <div class="footer-col"><h4>Contact</h4><div class="footer-contact-item"><span class="footer-contact-icon">📍</span><p>Maji Moto, Maasai Mara, Kenya</p></div><div class="footer-contact-item"><span class="footer-contact-icon">📞</span><p><a href="tel:+254725259186">+254 725 259186</a></p></div><div class="footer-contact-item"><span class="footer-contact-icon">✉️</span><p><a href="mailto:olepoloscampsite@gmail.com">olepoloscampsite@gmail.com</a></p></div></div>
+    </div>
+        <div class="footer-bottom">
+      <p>© 2025 Olepolos Campsite. All rights reserved. Maji Moto, Maasai Mara, Kenya.</p>
+      <div class="footer-powered">Powered by <a href="https://meitatech.co.ke" target="_blank">MeitaTech Solutions</a></div>
+      <div class="footer-bottom-links">
+        <a href="#">Privacy</a>
+        <a href="#">Terms</a>
+        <a href="contact.html">Contact</a>
+      </div>
+    </div>
+  </div>
+</footer>
+<a href="https://wa.me/254725259186?text=Hello%20Olepolos%20Campsite%2C%20I%20would%20like%20to%20book%20an%20experience." class="whatsapp-float" target="_blank"><svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg></a>
+<button class="theme-toggle">☀️</button>
+<div class="modal-overlay" id="bookingModal"><div class="modal"><button class="modal-close">✕</button><div class="modal-eyebrow">Reserve Your Spot</div><h2 class="modal-title">Book Experience</h2><p class="modal-sub">Continue your booking on WhatsApp.</p><form id="bookingForm"><div class="form-row"><div class="form-group"><label class="form-label">Name</label><input class="form-input" name="name" type="text" placeholder="Your name" required></div><div class="form-group"><label class="form-label">Country</label><input class="form-input" name="country" type="text" placeholder="Your country" required></div></div><div class="form-row"><div class="form-group"><label class="form-label">Check-in</label><input class="form-input" name="checkin" type="date" required></div><div class="form-group"><label class="form-label">Guests</label><input class="form-input" name="guests" type="number" min="1" placeholder="2" required></div></div><div class="form-group"><label class="form-label">Experience Interested In</label><select class="form-select" name="experience" required><option value="">Select experience</option><option>Walking Safari (110 USD)</option><option>Maasai Warrior Training</option><option>Traditional Dance & Culture</option><option>Loita Hills Trekking</option><option>Campfire Night</option><option>Goat Roasting Experience</option><option>Hot Springs Visit</option><option>Night Game Drive</option><option>Multiple Experiences</option></select></div><input name="checkout" type="hidden" value="N/A"><button type="submit" class="btn btn-primary" style="width:100%;justify-content:center;margin-top:0.5rem;">💬 Continue To WhatsApp</button></form></div></div>
+<script src="js/main.js"></script>
+</body></html>

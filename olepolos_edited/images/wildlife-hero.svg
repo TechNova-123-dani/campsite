@@ -1,0 +1,355 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 900" width="1920" height="900" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#0a0418"/>
+      <stop offset="18%" stop-color="#1a0838"/>
+      <stop offset="36%" stop-color="#3d1060"/>
+      <stop offset="52%" stop-color="#7a2560"/>
+      <stop offset="66%" stop-color="#b84030"/>
+      <stop offset="78%" stop-color="#d96818"/>
+      <stop offset="88%" stop-color="#f0960a"/>
+      <stop offset="95%" stop-color="#f5bf35"/>
+      <stop offset="100%" stop-color="#ffe570"/>
+    </linearGradient>
+    <linearGradient id="groundGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#5a3d10"/>
+      <stop offset="40%" stop-color="#3a2508"/>
+      <stop offset="100%" stop-color="#1e1404"/>
+    </linearGradient>
+    <linearGradient id="dustHaze" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#e8921a" stop-opacity="0"/>
+      <stop offset="100%" stop-color="#f0b040" stop-opacity="0.38"/>
+    </linearGradient>
+    <radialGradient id="sun" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#fff9d0"/>
+      <stop offset="30%" stop-color="#ffe680"/>
+      <stop offset="65%" stop-color="#f5c030" stop-opacity="0.9"/>
+      <stop offset="100%" stop-color="#e8920a" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="sunGlow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#ffd54f" stop-opacity="0.6"/>
+      <stop offset="50%" stop-color="#ff8f00" stop-opacity="0.25"/>
+      <stop offset="100%" stop-color="#ff6f00" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="grassFg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#6b4c12"/>
+      <stop offset="100%" stop-color="#2a1a05"/>
+    </linearGradient>
+    <linearGradient id="hillGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#2e1c08"/>
+      <stop offset="100%" stop-color="#1a1005"/>
+    </linearGradient>
+    <filter id="glow">
+      <feGaussianBlur stdDeviation="8" result="blur"/>
+      <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <filter id="softBlur">
+      <feGaussianBlur stdDeviation="2"/>
+    </filter>
+    <filter id="atmosphericHaze">
+      <feGaussianBlur stdDeviation="1.5"/>
+    </filter>
+  </defs>
+
+  <!-- Sky -->
+  <rect width="1920" height="900" fill="url(#sky)"/>
+
+  <!-- Stars (upper sky) -->
+  <circle cx="120" cy="45" r="1.2" fill="white" opacity="0.8"/>
+  <circle cx="280" cy="30" r="0.9" fill="white" opacity="0.7"/>
+  <circle cx="410" cy="62" r="1.1" fill="white" opacity="0.6"/>
+  <circle cx="540" cy="22" r="0.8" fill="white" opacity="0.75"/>
+  <circle cx="670" cy="48" r="1.3" fill="white" opacity="0.5"/>
+  <circle cx="750" cy="18" r="0.9" fill="white" opacity="0.65"/>
+  <circle cx="900" cy="38" r="1.1" fill="white" opacity="0.8"/>
+  <circle cx="1050" cy="15" r="0.8" fill="white" opacity="0.7"/>
+  <circle cx="1180" cy="55" r="1.2" fill="white" opacity="0.6"/>
+  <circle cx="1310" cy="28" r="0.9" fill="white" opacity="0.75"/>
+  <circle cx="1460" cy="42" r="1.0" fill="white" opacity="0.55"/>
+  <circle cx="1590" cy="18" r="1.2" fill="white" opacity="0.7"/>
+  <circle cx="1720" cy="52" r="0.8" fill="white" opacity="0.65"/>
+  <circle cx="1840" cy="30" r="1.1" fill="white" opacity="0.8"/>
+  <circle cx="190" cy="90" r="0.7" fill="white" opacity="0.5"/>
+  <circle cx="360" cy="105" r="0.9" fill="white" opacity="0.4"/>
+  <circle cx="820" cy="75" r="0.8" fill="white" opacity="0.55"/>
+  <circle cx="1100" cy="88" r="1.0" fill="white" opacity="0.45"/>
+  <circle cx="1650" cy="80" r="0.7" fill="white" opacity="0.5"/>
+
+  <!-- Sun glow halo -->
+  <ellipse cx="960" cy="578" rx="280" ry="200" fill="url(#sunGlow)"/>
+  <!-- Sun -->
+  <circle cx="960" cy="578" r="58" fill="url(#sun)" filter="url(#glow)"/>
+  <!-- Sun surface bright core -->
+  <circle cx="960" cy="578" r="32" fill="#fffde0" opacity="0.9"/>
+
+  <!-- Sun rays / light shafts -->
+  <line x1="960" y1="518" x2="960" y2="490" stroke="#ffe066" stroke-width="2" opacity="0.5"/>
+  <line x1="1010" y1="530" x2="1030" y2="508" stroke="#ffe066" stroke-width="1.5" opacity="0.4"/>
+  <line x1="910" y1="530" x2="890" y2="508" stroke="#ffe066" stroke-width="1.5" opacity="0.4"/>
+
+  <!-- Atmospheric dust / horizon haze -->
+  <rect x="0" y="510" width="1920" height="120" fill="url(#dustHaze)" opacity="0.7"/>
+  <rect x="0" y="540" width="1920" height="80" fill="#f0a020" opacity="0.12"/>
+
+  <!-- Distant hills / rolling savannah horizon - far background -->
+  <path d="M0 590 Q200 555 400 568 Q600 582 800 560 Q1000 540 1200 558 Q1400 576 1600 562 Q1750 552 1920 570 L1920 680 L0 680 Z" fill="#2a1a06" opacity="0.85"/>
+  <path d="M0 610 Q300 585 550 598 Q750 610 950 590 Q1150 570 1350 588 Q1550 605 1700 592 Q1820 582 1920 595 L1920 680 L0 680 Z" fill="#1e1304" opacity="0.9"/>
+
+  <!-- Distant treeline (tiny silhouettes) -->
+  <!-- Left cluster -->
+  <rect x="60" y="570" width="6" height="22" fill="#1a1004" opacity="0.7"/>
+  <ellipse cx="63" cy="565" rx="18" ry="8" fill="#1a1004" opacity="0.7"/>
+  <rect x="105" y="565" width="5" height="20" fill="#1a1004" opacity="0.65"/>
+  <ellipse cx="107" cy="560" rx="15" ry="7" fill="#1a1004" opacity="0.65"/>
+  <rect x="148" y="572" width="6" height="18" fill="#1a1004" opacity="0.6"/>
+  <ellipse cx="151" cy="567" rx="16" ry="7" fill="#1a1004" opacity="0.6"/>
+
+  <!-- Right cluster far -->
+  <rect x="1720" y="568" width="6" height="22" fill="#1a1004" opacity="0.65"/>
+  <ellipse cx="1723" cy="563" rx="17" ry="7" fill="#1a1004" opacity="0.65"/>
+  <rect x="1775" y="572" width="5" height="18" fill="#1a1004" opacity="0.6"/>
+  <ellipse cx="1778" cy="567" rx="14" ry="6" fill="#1a1004" opacity="0.6"/>
+  <rect x="1820" y="566" width="7" height="24" fill="#1a1004" opacity="0.7"/>
+  <ellipse cx="1824" cy="561" rx="19" ry="8" fill="#1a1004" opacity="0.7"/>
+
+  <!-- Middle distant trees small -->
+  <rect x="1180" y="565" width="5" height="18" fill="#1a1004" opacity="0.55"/>
+  <ellipse cx="1182" cy="560" rx="13" ry="6" fill="#1a1004" opacity="0.55"/>
+  <rect x="1230" y="568" width="5" height="16" fill="#1a1004" opacity="0.5"/>
+  <ellipse cx="1232" cy="564" rx="12" ry="5" fill="#1a1004" opacity="0.5"/>
+
+  <!-- Wildebeest/zebra herd - tiny silhouettes on horizon -->
+  <ellipse cx="450" cy="598" rx="6" ry="3.5" fill="#140d04" opacity="0.7"/>
+  <ellipse cx="472" cy="600" rx="5" ry="3" fill="#140d04" opacity="0.7"/>
+  <ellipse cx="490" cy="597" rx="5.5" ry="3.2" fill="#140d04" opacity="0.65"/>
+  <ellipse cx="508" cy="600" rx="6" ry="3.2" fill="#140d04" opacity="0.65"/>
+  <ellipse cx="524" cy="598" rx="5" ry="3" fill="#140d04" opacity="0.6"/>
+  <ellipse cx="540" cy="601" rx="5.5" ry="3.2" fill="#140d04" opacity="0.6"/>
+  <ellipse cx="560" cy="598" rx="6" ry="3" fill="#140d04" opacity="0.55"/>
+  <ellipse cx="578" cy="600" rx="5" ry="3" fill="#140d04" opacity="0.55"/>
+
+  <!-- Main ground plane -->
+  <rect x="0" y="620" width="1920" height="280" fill="url(#groundGrad)"/>
+
+  <!-- Mid-ground savannah texture with warm grass tones -->
+  <path d="M0 635 Q240 618 480 628 Q720 638 960 622 Q1200 606 1440 620 Q1680 634 1920 622 L1920 660 Q1680 672 1440 658 Q1200 644 960 660 Q720 676 480 662 Q240 648 0 660 Z" fill="#4d350c" opacity="0.6"/>
+
+  <!-- Flying birds (V-formation silhouettes) -->
+  <g fill="#0f0a04" opacity="0.75">
+    <path d="M700 320 Q710 314 720 320 Q730 314 740 320" stroke="#0f0a04" stroke-width="1.5" fill="none"/>
+    <path d="M660 335 Q672 328 684 335 Q696 328 708 335" stroke="#0f0a04" stroke-width="1.5" fill="none"/>
+    <path d="M740 338 Q752 331 764 338 Q776 331 788 338" stroke="#0f0a04" stroke-width="1.3" fill="none"/>
+  </g>
+  <g fill="none" stroke="#0f0a04" stroke-width="1.2" opacity="0.6">
+    <path d="M1100 280 Q1110 274 1120 280 Q1130 274 1140 280"/>
+    <path d="M1068 294 Q1080 288 1092 294 Q1104 288 1116 294"/>
+  </g>
+
+  <!-- ============ LARGE ACACIA TREES ============ -->
+
+  <!-- LEFT ACACIA TREE - large, dramatic -->
+  <!-- Trunk -->
+  <path d="M285 740 Q290 700 295 658 Q298 630 300 610 Q302 590 306 570" stroke="#1a0e04" stroke-width="12" fill="none" stroke-linecap="round"/>
+  <!-- Branches -->
+  <path d="M306 570 Q290 548 260 538" stroke="#1a0e04" stroke-width="7" fill="none" stroke-linecap="round"/>
+  <path d="M306 570 Q320 548 355 535" stroke="#1a0e04" stroke-width="7" fill="none" stroke-linecap="round"/>
+  <path d="M300 590 Q275 572 248 565" stroke="#1a0e04" stroke-width="5" fill="none" stroke-linecap="round"/>
+  <path d="M302 582 Q325 565 358 558" stroke="#1a0e04" stroke-width="5" fill="none" stroke-linecap="round"/>
+  <path d="M306 570 Q308 548 310 530" stroke="#1a0e04" stroke-width="6" fill="none" stroke-linecap="round"/>
+  <!-- Canopy flat top - iconic acacia shape -->
+  <ellipse cx="280" cy="525" rx="55" ry="16" fill="#1a1005"/>
+  <ellipse cx="350" cy="520" rx="48" ry="15" fill="#1a1005"/>
+  <ellipse cx="308" cy="515" rx="72" ry="18" fill="#1e1306"/>
+  <ellipse cx="240" cy="530" rx="38" ry="12" fill="#1a1005"/>
+  <ellipse cx="370" cy="526" rx="35" ry="12" fill="#1a1005"/>
+  <!-- Canopy highlight (backlighting glow from sunset) -->
+  <ellipse cx="308" cy="513" rx="74" ry="10" fill="#8a5a18" opacity="0.35"/>
+
+  <!-- RIGHT ACACIA TREE - tall elegant -->
+  <!-- Trunk -->
+  <path d="M1558 750 Q1562 710 1565 668 Q1567 640 1570 618 Q1572 598 1576 578" stroke="#1a0e04" stroke-width="10" fill="none" stroke-linecap="round"/>
+  <!-- Branches -->
+  <path d="M1576 578 Q1558 555 1530 544" stroke="#1a0e04" stroke-width="6" fill="none" stroke-linecap="round"/>
+  <path d="M1576 578 Q1595 555 1624 544" stroke="#1a0e04" stroke-width="6" fill="none" stroke-linecap="round"/>
+  <path d="M1573 592 Q1548 572 1524 566" stroke="#1a0e04" stroke-width="4.5" fill="none" stroke-linecap="round"/>
+  <path d="M1575 585 Q1600 568 1628 562" stroke="#1a0e04" stroke-width="4.5" fill="none" stroke-linecap="round"/>
+  <!-- Canopy -->
+  <ellipse cx="1520" cy="532" rx="48" ry="14" fill="#1a1005"/>
+  <ellipse cx="1618" cy="528" rx="42" ry="14" fill="#1a1005"/>
+  <ellipse cx="1572" cy="522" rx="68" ry="17" fill="#1e1306"/>
+  <ellipse cx="1498" cy="537" rx="34" ry="11" fill="#1a1005"/>
+  <ellipse cx="1636" cy="534" rx="32" ry="11" fill="#1a1005"/>
+  <ellipse cx="1572" cy="520" rx="70" ry="9" fill="#8a5a18" opacity="0.32"/>
+
+  <!-- BACKGROUND ACACIA - smaller, distant left -->
+  <path d="M158 680 Q160 658 162 638 Q164 620 166 605" stroke="#150c03" stroke-width="6" fill="none" stroke-linecap="round" opacity="0.75"/>
+  <path d="M166 605 Q156 592 142 588" stroke="#150c03" stroke-width="4" fill="none" opacity="0.75"/>
+  <path d="M166 605 Q178 592 192 588" stroke="#150c03" stroke-width="4" fill="none" opacity="0.75"/>
+  <ellipse cx="140" cy="582" rx="32" ry="10" fill="#150c03" opacity="0.75"/>
+  <ellipse cx="192" cy="580" rx="28" ry="9" fill="#150c03" opacity="0.75"/>
+  <ellipse cx="165" cy="576" rx="48" ry="13" fill="#1a1004" opacity="0.75"/>
+
+  <!-- BACKGROUND ACACIA - distant right -->
+  <path d="M1750 690 Q1752 668 1754 648 Q1756 630 1758 615" stroke="#150c03" stroke-width="5" fill="none" opacity="0.7"/>
+  <path d="M1758 615 Q1748 602 1734 598" stroke="#150c03" stroke-width="3.5" fill="none" opacity="0.7"/>
+  <path d="M1758 615 Q1770 602 1786 598" stroke="#150c03" stroke-width="3.5" fill="none" opacity="0.7"/>
+  <ellipse cx="1732" cy="592" rx="28" ry="9" fill="#150c03" opacity="0.7"/>
+  <ellipse cx="1788" cy="590" rx="25" ry="8" fill="#150c03" opacity="0.7"/>
+  <ellipse cx="1758" cy="586" rx="44" ry="12" fill="#1a1004" opacity="0.7"/>
+
+  <!-- ============ ELEPHANTS - MAIN SUBJECTS ============ -->
+
+  <!-- LARGE MATRIARCH ELEPHANT (center-left) -->
+  <g opacity="0.95" transform="translate(680, 595)">
+    <!-- Body -->
+    <ellipse cx="0" cy="85" rx="88" ry="60" fill="#1e140a"/>
+    <!-- Head -->
+    <ellipse cx="-55" cy="45" rx="50" ry="42" fill="#221808"/>
+    <!-- Ear (large flap) -->
+    <ellipse cx="-85" cy="42" rx="35" ry="44" fill="#1a1206" opacity="0.9"/>
+    <ellipse cx="-85" cy="42" rx="28" ry="36" fill="#251a0c" opacity="0.5"/>
+    <!-- Trunk hanging -->
+    <path d="M-78 68 Q-92 90 -100 115 Q-108 138 -104 155 Q-100 168 -88 162" stroke="#1e140a" stroke-width="14" fill="none" stroke-linecap="round"/>
+    <!-- Trunk tip curl -->
+    <circle cx="-88" cy="162" r="8" fill="#1e140a"/>
+    <!-- Tusk -->
+    <path d="M-72 65 Q-88 80 -96 95 Q-100 108 -92 112" stroke="#c8a86a" stroke-width="5" fill="none" stroke-linecap="round"/>
+    <!-- Legs -->
+    <rect x="-50" y="138" width="20" height="55" rx="8" fill="#1a1108"/>
+    <rect x="-15" y="140" width="20" height="52" rx="8" fill="#1c1209"/>
+    <rect x="25" y="138" width="20" height="55" rx="8" fill="#1a1108"/>
+    <rect x="55" y="140" width="20" height="52" rx="8" fill="#1c1209"/>
+    <!-- Feet -->
+    <ellipse cx="-40" cy="192" rx="14" ry="6" fill="#16100a"/>
+    <ellipse cx="-5" cy="190" rx="13" ry="5.5" fill="#16100a"/>
+    <ellipse cx="35" cy="192" rx="14" ry="6" fill="#16100a"/>
+    <ellipse cx="65" cy="190" rx="13" ry="5.5" fill="#16100a"/>
+    <!-- Tail -->
+    <path d="M80 80 Q95 95 92 115 Q89 125 85 130" stroke="#1a1108" stroke-width="4" fill="none"/>
+    <!-- Eye highlight -->
+    <circle cx="-62" cy="38" r="4" fill="#0a0805"/>
+    <circle cx="-60" cy="36" r="1.5" fill="#c8a850" opacity="0.6"/>
+    <!-- Back ridge/spine line (texture) -->
+    <path d="M-20 28 Q20 20 70 32 Q85 38 88 50" stroke="#2a1e0e" stroke-width="3" fill="none" opacity="0.5"/>
+    <!-- Sunset rim lighting -->
+    <path d="M-20 28 Q20 20 70 32 Q85 38 88 50" stroke="#c87c20" stroke-width="2" fill="none" opacity="0.4"/>
+  </g>
+
+  <!-- SECOND ADULT ELEPHANT (right side, slightly behind) -->
+  <g opacity="0.9" transform="translate(1050, 610)">
+    <!-- Body -->
+    <ellipse cx="0" cy="75" rx="80" ry="54" fill="#1c1309"/>
+    <!-- Head (facing slightly right) -->
+    <ellipse cx="52" cy="38" rx="44" ry="38" fill="#201608"/>
+    <!-- Ear -->
+    <ellipse cx="82" cy="36" rx="30" ry="40" fill="#181005" opacity="0.9"/>
+    <ellipse cx="82" cy="36" rx="24" ry="32" fill="#231a0b" opacity="0.5"/>
+    <!-- Trunk -->
+    <path d="M74 62 Q86 82 90 108 Q92 128 86 142 Q82 150 76 148" stroke="#1c1309" stroke-width="12" fill="none" stroke-linecap="round"/>
+    <circle cx="76" cy="148" r="7" fill="#1c1309"/>
+    <!-- Tusk -->
+    <path d="M68 60 Q82 74 88 90 Q92 104 88 108" stroke="#b8985c" stroke-width="4" fill="none" stroke-linecap="round"/>
+    <!-- Legs -->
+    <rect x="-45" y="122" width="18" height="50" rx="7" fill="#181008"/>
+    <rect x="-12" y="124" width="18" height="48" rx="7" fill="#1a1209"/>
+    <rect x="22" y="122" width="18" height="50" rx="7" fill="#181008"/>
+    <rect x="50" y="124" width="18" height="48" rx="7" fill="#1a1209"/>
+    <!-- Feet -->
+    <ellipse cx="-36" cy="170" rx="12" ry="5.5" fill="#140e08"/>
+    <ellipse cx="-3" cy="171" rx="12" ry="5" fill="#140e08"/>
+    <ellipse cx="31" cy="170" rx="12" ry="5.5" fill="#140e08"/>
+    <ellipse cx="59" cy="171" rx="12" ry="5" fill="#140e08"/>
+    <!-- Eye -->
+    <circle cx="58" cy="32" r="3.5" fill="#0a0805"/>
+    <circle cx="60" cy="30" r="1.2" fill="#c8a850" opacity="0.55"/>
+    <!-- Rim lighting -->
+    <path d="M18 18 Q-10 24 -40 30 Q-65 36 -75 48" stroke="#c07818" stroke-width="2" fill="none" opacity="0.35"/>
+  </g>
+
+  <!-- BABY ELEPHANT (between the two adults) -->
+  <g opacity="0.92" transform="translate(900, 660)">
+    <!-- Body -->
+    <ellipse cx="0" cy="48" rx="44" ry="30" fill="#201608"/>
+    <!-- Head -->
+    <ellipse cx="-30" cy="22" rx="27" ry="23" fill="#241c0a"/>
+    <!-- Ear small -->
+    <ellipse cx="-48" cy="20" rx="18" ry="22" fill="#1a1205" opacity="0.85"/>
+    <!-- Trunk short and up (curious) -->
+    <path d="M-44 34 Q-56 44 -60 58 Q-62 68 -58 74 Q-54 80 -48 76" stroke="#201608" stroke-width="8" fill="none" stroke-linecap="round"/>
+    <!-- Legs stubby -->
+    <rect x="-22" y="72" width="13" height="34" rx="5" fill="#1c1208"/>
+    <rect x="-2" y="73" width="13" height="32" rx="5" fill="#1e1409"/>
+    <rect x="16" y="72" width="13" height="34" rx="5" fill="#1c1208"/>
+    <rect x="32" y="73" width="13" height="32" rx="5" fill="#1e1409"/>
+    <!-- Feet -->
+    <ellipse cx="-15" cy="104" rx="9" ry="4" fill="#160e06"/>
+    <ellipse cx="5" cy="104" rx="9" ry="3.8" fill="#160e06"/>
+    <ellipse cx="22" cy="104" rx="9" ry="4" fill="#160e06"/>
+    <ellipse cx="38" cy="104" rx="8" ry="3.8" fill="#160e06"/>
+    <!-- Eye -->
+    <circle cx="-36" cy="16" r="3" fill="#080604"/>
+    <circle cx="-34" cy="14" r="1" fill="#d4b060" opacity="0.6"/>
+    <!-- Tail tiny -->
+    <path d="M42 42 Q50 50 48 62" stroke="#1c1208" stroke-width="3" fill="none"/>
+  </g>
+
+  <!-- ============ FOREGROUND GRASS ============ -->
+  <!-- Main ground plane dark -->
+  <path d="M0 820 L1920 820 L1920 900 L0 900 Z" fill="#12090200"/>
+  
+  <!-- Foreground grass tufts - left -->
+  <g fill="#3d2808" opacity="0.9">
+    <path d="M20 830 Q22 810 20 795 Q25 810 28 830"/>
+    <path d="M35 835 Q38 812 36 796 Q42 815 44 835"/>
+    <path d="M55 828 Q57 808 55 792 Q60 812 63 828"/>
+    <path d="M75 832 Q78 810 76 794 Q82 814 84 832"/>
+    <path d="M95 826 Q98 806 95 790 Q102 810 104 826"/>
+  </g>
+  <g fill="#4a3210" opacity="0.8">
+    <path d="M120 838 Q124 815 121 798 Q128 818 131 838"/>
+    <path d="M145 832 Q148 810 146 794 Q153 815 155 832"/>
+    <path d="M170 828 Q174 806 171 790 Q178 812 180 828"/>
+    <path d="M200 840 Q204 818 201 802 Q208 822 210 840"/>
+    <path d="M230 834 Q234 812 231 796 Q238 818 240 834"/>
+  </g>
+
+  <!-- Foreground grass tufts - right -->
+  <g fill="#3d2808" opacity="0.9">
+    <path d="M1820 830 Q1822 810 1820 795 Q1825 810 1828 830"/>
+    <path d="M1840 835 Q1843 812 1841 796 Q1847 815 1849 835"/>
+    <path d="M1860 828 Q1863 808 1860 792 Q1866 812 1868 828"/>
+    <path d="M1880 832 Q1883 810 1880 794 Q1887 814 1889 832"/>
+    <path d="M1900 826 Q1903 806 1900 790 Q1907 810 1909 826"/>
+  </g>
+
+  <!-- Foreground grass - center scattered -->
+  <g fill="#5a3c10" opacity="0.7">
+    <path d="M500 850 Q503 828 500 812 Q507 832 510 850"/>
+    <path d="M550 842 Q554 820 551 804 Q558 824 560 842"/>
+    <path d="M600 848 Q604 826 601 810 Q608 830 610 848"/>
+    <path d="M650 844 Q654 822 651 806 Q658 826 660 844"/>
+    <path d="M1250 852 Q1254 830 1251 814 Q1258 834 1260 852"/>
+    <path d="M1310 844 Q1314 822 1311 806 Q1318 826 1320 844"/>
+    <path d="M1370 848 Q1374 826 1371 810 Q1378 830 1380 848"/>
+    <path d="M1420 842 Q1424 820 1421 804 Q1428 824 1430 842"/>
+  </g>
+
+  <!-- Elephant dust/shadow on ground -->
+  <ellipse cx="750" cy="793" rx="100" ry="18" fill="#0e0805" opacity="0.5"/>
+  <ellipse cx="1100" cy="800" rx="92" ry="16" fill="#0e0805" opacity="0.45"/>
+  <ellipse cx="940" cy="775" rx="55" ry="10" fill="#0e0805" opacity="0.4"/>
+
+  <!-- Very subtle dust particles near elephant feet -->
+  <ellipse cx="760" cy="790" rx="40" ry="8" fill="#8a5a20" opacity="0.15" filter="url(#softBlur)"/>
+  <ellipse cx="1108" cy="796" rx="36" ry="7" fill="#8a5a20" opacity="0.12" filter="url(#softBlur)"/>
+
+  <!-- Atmospheric vignette overlay (bottom) -->
+  <rect x="0" y="750" width="1920" height="150" fill="#08050200" opacity="0"/>
+  
+  <!-- Top sky fade to deeper dark at top (mood) -->
+  <rect x="0" y="0" width="1920" height="120" fill="#080318" opacity="0.4"/>
+
+  <!-- Subtle warm atmosphere near horizon -->
+  <ellipse cx="960" cy="580" rx="600" ry="80" fill="#f0a820" opacity="0.08"/>
+
+</svg>

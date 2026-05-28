@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contact | Olepolos Campsite — Get in Touch, Maasai Mara Kenya</title>
+  <meta name="description" content="Contact Olepolos Campsite in Maji Moto, Maasai Mara. Phone: +254 725 259186. Email: olepoloscampsite@gmail.com. WhatsApp booking available.">
+  <link rel="stylesheet" href="css/styles.css">
+  <style>
+    .hero-contact { background-image: url('images/IMG-20260525-WA0104.jpg'); }
+    .contact-card {
+      background: rgba(255,255,255,0.03);
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: var(--radius-xl); padding: 2.5rem;
+      text-align: center; transition: var(--transition);
+    }
+    .contact-card:hover { border-color: rgba(201,151,58,0.35); transform: translateY(-6px); box-shadow: var(--shadow-gold); }
+    .contact-card-icon {
+      width: 72px; height: 72px; border-radius: 50%;
+      background: linear-gradient(135deg, rgba(232,101,10,0.2), rgba(201,151,58,0.15));
+      border: 1px solid rgba(201,151,58,0.3);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.8rem; margin: 0 auto 1.25rem;
+    }
+    .contact-card-title { font-family: var(--font-heading); font-size: 1.25rem; color: var(--ivory); font-weight: 600; margin-bottom: 0.5rem; }
+    .contact-card-sub { font-size: 0.8rem; color: var(--sand); font-family: var(--font-accent); letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 0.75rem; }
+    .contact-card-value { font-size: 1rem; color: var(--gold); font-weight: 500; word-break: break-all; }
+    .contact-form-section {
+      background: rgba(255,255,255,0.03);
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: var(--radius-xl);
+      padding: 3rem;
+    }
+    .faq-item {
+      border-bottom: 1px solid rgba(255,255,255,0.06);
+      padding: 1.5rem 0; cursor: pointer;
+    }
+    .faq-item:last-child { border-bottom: none; }
+    .faq-question {
+      display: flex; justify-content: space-between; align-items: center;
+      font-family: var(--font-heading); font-size: 1.05rem;
+      color: var(--ivory); font-weight: 600;
+    }
+    .faq-toggle {
+      width: 28px; height: 28px; border-radius: 50%;
+      background: rgba(201,151,58,0.15); border: 1px solid rgba(201,151,58,0.3);
+      display: flex; align-items: center; justify-content: center;
+      color: var(--gold); font-size: 1.1rem; flex-shrink: 0;
+      transition: transform 0.3s ease;
+    }
+    .faq-item.open .faq-toggle { transform: rotate(45deg); }
+    .faq-answer {
+      font-size: 0.9rem; line-height: 1.8; color: var(--sand);
+      max-height: 0; overflow: hidden;
+      transition: max-height 0.4s ease, padding 0.3s ease;
+    }
+    .faq-item.open .faq-answer { max-height: 200px; padding-top: 1rem; }
+    .wa-direct-btn {
+      display: flex; align-items: center; gap: 1rem;
+      background: rgba(37,211,102,0.1); border: 1px solid rgba(37,211,102,0.3);
+      border-radius: var(--radius-lg); padding: 1.5rem 2rem;
+      transition: var(--transition); text-decoration: none;
+    }
+    .wa-direct-btn:hover { background: rgba(37,211,102,0.18); border-color: rgba(37,211,102,0.5); transform: translateX(6px); }
+    .wa-direct-icon { width: 52px; height: 52px; background: #25D366; border-radius: 50%; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+    .wa-direct-icon svg { width: 26px; height: 26px; fill: white; }
+    .wa-direct-title { font-family: var(--font-heading); font-size: 1.1rem; color: var(--ivory); font-weight: 600; margin-bottom: 0.2rem; }
+    .wa-direct-sub { font-size: 0.8rem; color: rgba(255,255,255,0.5); }
+  </style>
+</head>
+<body>
+<div class="scroll-progress"></div>
+<nav class="navbar scrolled" id="navbar">
+  <a href="index.html" class="nav-logo">
+    <img src="images/logo.svg" alt="Olepolos Campsite Logo">
+  </a>
+  <div class="nav-links">
+    <a href="index.html">Home</a><a href="about.html">About</a><a href="experiences.html">Experiences</a>
+    <a href="accommodation.html">Stay</a><a href="walking-safaris.html">Safaris</a>
+    <a href="gallery.html">Gallery</a><a href="pricing.html">Pricing</a>
+    <a href="contact.html" class="active">Contact</a>
+    <a href="#" class="nav-cta" data-book>Book Now</a>
+  </div>
+  <div class="nav-hamburger" onclick="openMenu()"><span></span><span></span><span></span></div>
+</nav>
+<div class="nav-mobile-menu"><span class="nav-close">✕</span>
+  <a href="index.html">Home</a><a href="about.html">About</a><a href="experiences.html">Experiences</a>
+  <a href="accommodation.html">Accommodation</a><a href="walking-safaris.html">Walking Safaris</a>
+  <a href="trekking.html">Trekking</a><a href="maasai-culture.html">Maasai Culture</a>
+  <a href="gallery.html">Gallery</a><a href="pricing.html">Pricing</a>
+  <a href="transport.html">Transport</a><a href="community.html">Community</a>
+  <a href="contact.html">Contact</a><a href="booking.html" style="color:var(--gold);">📅 Book Now</a>
+</div>
+<div class="nav-overlay"></div>
+
+<section class="page-hero hero-contact">
+  <div class="page-hero-content container">
+    <div class="breadcrumb"><a href="index.html">Home</a><span>/</span>Contact</div>
+    <div class="section-eyebrow">We'd Love to Hear From You</div>
+    <h1 class="section-title" style="font-size:clamp(2.5rem,6vw,4.5rem);">Get In <em>Touch</em></h1>
+    <p style="font-size:1.05rem;color:var(--sand-light);max-width:540px;line-height:1.7;">Whether you have a question, want to customise your experience, or are ready to book — our team is ready to welcome you to Olepolos.</p>
+  </div>
+</section>
+
+<!-- CONTACT CARDS -->
+<section style="background:var(--charcoal);padding:8rem 0;">
+  <div class="container">
+    <div class="grid-3" style="margin-bottom:6rem;" data-aos="fade-up">
+      <div class="contact-card">
+        <div class="contact-card-icon">📞</div>
+        <div class="contact-card-title">Call or WhatsApp</div>
+        <div class="contact-card-sub">Fastest Response</div>
+        <div class="contact-card-value"><a href="tel:+254725259186" style="color:var(--gold);">+254 725 259186</a></div>
+        <br>
+        <a href="https://wa.me/254725259186?text=Hello%20Olepolos%20Campsite%2C%20I%20would%20like%20to%20inquire%20about%20accommodation%2C%20safaris%20and%20trekking%20experiences." class="btn btn-primary" style="margin-top:1rem;justify-content:center;width:100%;" target="_blank">💬 Open WhatsApp</a>
+      </div>
+      <div class="contact-card">
+        <div class="contact-card-icon">✉️</div>
+        <div class="contact-card-title">Send an Email</div>
+        <div class="contact-card-sub">We reply within 24 hours</div>
+        <div class="contact-card-value"><a href="mailto:olepoloscampsite@gmail.com" style="color:var(--gold);">olepoloscampsite@gmail.com</a></div>
+        <br>
+        <a href="mailto:olepoloscampsite@gmail.com" class="btn btn-outline" style="margin-top:1rem;justify-content:center;width:100%;">📧 Send Email</a>
+      </div>
+      <div class="contact-card">
+        <div class="contact-card-icon">📍</div>
+        <div class="contact-card-title">Visit Us</div>
+        <div class="contact-card-sub">Maji Moto, Narok County</div>
+        <div class="contact-card-value" style="font-size:0.95rem;line-height:1.6;">Maji Moto, Maasai Mara<br>Narok County, Kenya</div>
+        <br>
+        <a href="https://maps.google.com/?q=Olepolos+Campsite+Maji+Moto+Narok+Kenya" class="btn btn-outline" style="margin-top:1rem;justify-content:center;width:100%;" target="_blank">📍 View on Map</a>
+      </div>
+    </div>
+
+    <!-- FORM + DIRECT CONTACT -->
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:start;">
+      <!-- EMAIL FORM -->
+      <div class="contact-form-section" data-aos="fade-right">
+        <div class="section-eyebrow" style="margin-bottom:1rem;">Send Us a Message</div>
+        <h2 class="section-title" style="font-size:2rem;margin-bottom:0.5rem;">Email <em>Enquiry</em></h2>
+        <p style="font-size:0.875rem;color:var(--sand);line-height:1.65;margin-bottom:2rem;">Fill out the form below and we'll respond within 24 hours. For urgent enquiries, please WhatsApp us directly.</p>
+        <form id="contactForm">
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label">Your Name</label>
+              <input class="form-input" name="name" type="text" placeholder="John Doe" required>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Email Address</label>
+              <input class="form-input" name="email" type="email" placeholder="john@example.com" required>
+            </div>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Subject</label>
+            <select class="form-select" name="subject">
+              <option value="Booking Inquiry">Booking Inquiry</option>
+              <option value="Walking Safari">Walking Safari</option>
+              <option value="Accommodation">Accommodation</option>
+              <option value="Trekking Expedition">Trekking Expedition</option>
+              <option value="Transport">Transport Arrangement</option>
+              <option value="Maasai Bead Shop">Maasai Bead Shop</option>
+              <option value="General Question">General Question</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Message</label>
+            <textarea class="form-textarea" name="message" placeholder="Tell us about your travel plans, group size, dates, and any special requirements..." required style="min-height:140px;"></textarea>
+          </div>
+          <button type="submit" class="btn btn-primary" style="width:100%;justify-content:center;">
+            ✉️ Send Message
+          </button>
+        </form>
+      </div>
+
+      <!-- DIRECT CONTACT + FAQ -->
+      <div data-aos="fade-left" data-aos-delay="200">
+        <div style="margin-bottom:3rem;">
+          <div class="section-eyebrow" style="margin-bottom:1rem;">Instant Contact</div>
+          <h2 class="section-title" style="font-size:2rem;margin-bottom:1.5rem;">Quick <em>Connect</em></h2>
+          <div style="display:flex;flex-direction:column;gap:1rem;">
+            <a href="https://wa.me/254725259186?text=Hello%20Olepolos%20Campsite%2C%20I%20would%20like%20to%20inquire%20about%20accommodation%2C%20safaris%20and%20trekking%20experiences." class="wa-direct-btn" target="_blank">
+              <div class="wa-direct-icon"><svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg></div>
+              <div><div class="wa-direct-title">WhatsApp Booking</div><div class="wa-direct-sub">Fastest response · Usually replies within 1 hour</div></div>
+            </a>
+            <a href="tel:+254725259186" class="wa-direct-btn" style="background:rgba(201,151,58,0.08);border-color:rgba(201,151,58,0.25);">
+              <div class="wa-direct-icon" style="background:linear-gradient(135deg,var(--sunset),var(--gold));">📞</div>
+              <div><div class="wa-direct-title">+254 725 259186</div><div class="wa-direct-sub">Available: 7:00 AM – 9:00 PM EAT</div></div>
+            </a>
+            <a href="mailto:olepoloscampsite@gmail.com" class="wa-direct-btn" style="background:rgba(201,151,58,0.04);border-color:rgba(201,151,58,0.15);">
+              <div class="wa-direct-icon" style="background:linear-gradient(135deg,var(--charcoal-light),var(--brown));">✉️</div>
+              <div><div class="wa-direct-title">olepoloscampsite@gmail.com</div><div class="wa-direct-sub">Reply within 24 hours</div></div>
+            </a>
+          </div>
+        </div>
+
+        <!-- FAQ -->
+        <div>
+          <div class="section-eyebrow" style="margin-bottom:1rem;">Common Questions</div>
+          <h2 class="section-title" style="font-size:2rem;margin-bottom:1.5rem;">FAQ</h2>
+          <div id="faqContainer">
+            <div class="faq-item" onclick="toggleFAQ(this)">
+              <div class="faq-question">Is there a minimum stay? <div class="faq-toggle">+</div></div>
+              <div class="faq-answer">We recommend a minimum of 2 nights to fully experience everything Olepolos offers — walking safaris, cultural experiences, and campfire nights. However, 1-night visits are possible on request.</div>
+            </div>
+            <div class="faq-item" onclick="toggleFAQ(this)">
+              <div class="faq-question">What should I pack? <div class="faq-toggle">+</div></div>
+              <div class="faq-answer">Comfortable walking shoes, lightweight layers for cool mornings, sunscreen, insect repellent, camera, binoculars, personal medications, and a torch/flashlight. We provide everything else for your stay.</div>
+            </div>
+            <div class="faq-item" onclick="toggleFAQ(this)">
+              <div class="faq-question">Is Olepolos suitable for children? <div class="faq-toggle">+</div></div>
+              <div class="faq-answer">Absolutely! Families are very welcome. We offer kid-friendly activities, child pricing (KES 5,100/night), and our guides are experienced in making the experience engaging and safe for young adventurers.</div>
+            </div>
+            <div class="faq-item" onclick="toggleFAQ(this)">
+              <div class="faq-question">Can I book last minute? <div class="faq-toggle">+</div></div>
+              <div class="faq-answer">We accept bookings with as little as 24 hours notice, subject to availability. For peak season (July–October), we strongly recommend booking 4–8 weeks in advance to secure your preferred dates.</div>
+            </div>
+            <div class="faq-item" onclick="toggleFAQ(this)">
+              <div class="faq-question">What is the cancellation policy? <div class="faq-toggle">+</div></div>
+              <div class="faq-answer">We understand plans change. Cancellations more than 14 days before arrival receive a full refund. Cancellations 7–14 days before incur a 25% fee. Less than 7 days — please contact us directly to discuss arrangements.</div>
+            </div>
+            <div class="faq-item" onclick="toggleFAQ(this)">
+              <div class="faq-question">Is Olepolos open year-round? <div class="faq-toggle">+</div></div>
+              <div class="faq-answer">Yes! Olepolos is open all 12 months. Peak season is July–October for the Great Migration. The long rains (March–May) bring lush green landscapes and fewer visitors — a beautiful time to visit.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MAP -->
+<section style="background:var(--charcoal-mid);padding:5rem 0;">
+  <div class="container">
+    <div class="text-center" data-aos="fade-up" style="margin-bottom:2rem;">
+      <div class="section-eyebrow">Find Us</div>
+      <h2 class="section-title" style="font-size:2.5rem;">Our <em>Location</em></h2>
+    </div>
+    <div style="border-radius:var(--radius-xl);overflow:hidden;border:1px solid rgba(255,255,255,0.1);box-shadow:0 20px 60px rgba(0,0,0,0.5);" data-aos="fade-up">
+      <iframe
+        src="https://maps.google.com/maps?q=Olepolos+Campsite+Maji+Moto+Narok+Kenya&t=k&z=14&ie=UTF8&iwloc=&output=embed"
+        width="100%"
+        height="480"
+        style="border:0;display:block;"
+        allowfullscreen=""
+        loading="lazy"
+        referrerpolicy="no-referrer-when-downgrade"
+        title="Olepolos Campsite Location - Maji Moto, Narok, Kenya">
+      </iframe>
+    </div>
+    <div style="display:flex;gap:1rem;justify-content:center;flex-wrap:wrap;margin-top:1.5rem;" data-aos="fade-up">
+      <a href="https://maps.google.com/?q=Olepolos+Campsite+Maji+Moto+Narok+Kenya" class="btn btn-primary" target="_blank">📍 Open in Google Maps</a>
+      <a href="transport.html" class="btn btn-outline">🚗 Transport Guide</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">        <div><img class="footer-logo-img" src="images/logo.svg" alt="Olepolos Campsite Logo"></div>
+        <div class="footer-logo-sub">Maji Moto · Maasai Mara · Kenya</div><p>Authentic eco-tourism in the heart of Maji Moto, Maasai Mara.</p><div class="footer-social"><a href="#">f</a><a href="#">ig</a><a href="#">ta</a><a href="https://wa.me/254725259186">wa</a></div></div>
+      <div class="footer-col"><h4>Explore</h4><ul><li><a href="about.html">Our Story</a></li><li><a href="experiences.html">Experiences</a></li><li><a href="accommodation.html">Accommodation</a></li><li><a href="walking-safaris.html">Walking Safaris</a></li><li><a href="trekking.html">Trekking</a></li></ul></div>
+      <div class="footer-col"><h4>Plan</h4><ul><li><a href="pricing.html">Pricing</a></li><li><a href="transport.html">Transport</a></li><li><a href="gallery.html">Gallery</a></li><li><a href="booking.html">Book Now</a></li><li><a href="contact.html">Contact</a></li></ul></div>
+      <div class="footer-col"><h4>Contact</h4><div class="footer-contact-item"><span class="footer-contact-icon">📍</span><p>Maji Moto, Maasai Mara, Kenya</p></div><div class="footer-contact-item"><span class="footer-contact-icon">📞</span><p><a href="tel:+254725259186">+254 725 259186</a></p></div><div class="footer-contact-item"><span class="footer-contact-icon">✉️</span><p><a href="mailto:olepoloscampsite@gmail.com">olepoloscampsite@gmail.com</a></p></div></div>
+    </div>
+        <div class="footer-bottom">
+      <p>© 2025 Olepolos Campsite. All rights reserved. Maji Moto, Maasai Mara, Kenya.</p>
+      <div class="footer-powered">Powered by <a href="https://meitatech.co.ke" target="_blank">MeitaTech Solutions</a></div>
+      <div class="footer-bottom-links">
+        <a href="#">Privacy</a>
+        <a href="#">Terms</a>
+        <a href="contact.html">Contact</a>
+      </div>
+    </div>
+  </div>
+</footer>
+<a href="https://wa.me/254725259186?text=Hello%20Olepolos%20Campsite%2C%20I%20would%20like%20to%20inquire%20about%20accommodation%2C%20safaris%20and%20trekking%20experiences." class="whatsapp-float" target="_blank"><svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg></a>
+<button class="theme-toggle">☀️</button>
+<div class="modal-overlay" id="bookingModal"><div class="modal"><button class="modal-close">✕</button><div class="modal-eyebrow">Reserve Your Spot</div><h2 class="modal-title">Book Your Adventure</h2><p class="modal-sub">Continue your booking on WhatsApp.</p><form id="bookingForm"><div class="form-row"><div class="form-group"><label class="form-label">Name</label><input class="form-input" name="name" type="text" placeholder="Your name" required></div><div class="form-group"><label class="form-label">Country</label><input class="form-input" name="country" type="text" placeholder="Your country" required></div></div><div class="form-row"><div class="form-group"><label class="form-label">Check-in</label><input class="form-input" name="checkin" type="date" required></div><div class="form-group"><label class="form-label">Check-out</label><input class="form-input" name="checkout" type="date" required></div></div><div class="form-row"><div class="form-group"><label class="form-label">Guests</label><input class="form-input" name="guests" type="number" min="1" placeholder="2" required></div><div class="form-group"><label class="form-label">Experience</label><select class="form-select" name="experience" required><option value="">Select</option><option>Full Board Accommodation</option><option>Walking Safari</option><option>Bush Camping</option><option>Trekking Expedition</option><option>Multiple Experiences</option></select></div></div><button type="submit" class="btn btn-primary" style="width:100%;justify-content:center;margin-top:0.5rem;">💬 Continue To WhatsApp</button></form></div></div>
+<script src="js/main.js"></script>
+<script>
+function toggleFAQ(item) {
+  const isOpen = item.classList.contains('open');
+  document.querySelectorAll('.faq-item').forEach(i => i.classList.remove('open'));
+  if (!isOpen) item.classList.add('open');
+}
+</script>
+</body></html>

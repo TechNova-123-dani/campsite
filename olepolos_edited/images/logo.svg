@@ -1,0 +1,99 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 90" width="320" height="90">
+  <defs>
+    <linearGradient id="sunGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#FF5733;stop-opacity:1"/>
+      <stop offset="100%" style="stop-color:#FFC300;stop-opacity:1"/>
+    </linearGradient>
+    <linearGradient id="textGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" style="stop-color:#FFC300;stop-opacity:1"/>
+      <stop offset="50%" style="stop-color:#FFDB6B;stop-opacity:1"/>
+      <stop offset="100%" style="stop-color:#FFC300;stop-opacity:1"/>
+    </linearGradient>
+    <filter id="glow">
+      <feGaussianBlur stdDeviation="2" result="coloredBlur"/>
+      <feMerge><feMergeNode in="coloredBlur"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+
+  <!-- Sun rays behind acacia -->
+  <g opacity="0.85">
+    <line x1="44" y1="20" x2="44" y2="8" stroke="#FFC300" stroke-width="1.5" stroke-linecap="round" opacity="0.7"/>
+    <line x1="55" y1="23" x2="62" y2="13" stroke="#FFC300" stroke-width="1.5" stroke-linecap="round" opacity="0.7"/>
+    <line x1="33" y1="23" x2="26" y2="13" stroke="#FFC300" stroke-width="1.5" stroke-linecap="round" opacity="0.7"/>
+    <line x1="60" y1="32" x2="72" y2="28" stroke="#FFC300" stroke-width="1.5" stroke-linecap="round" opacity="0.5"/>
+    <line x1="28" y1="32" x2="16" y2="28" stroke="#FFC300" stroke-width="1.5" stroke-linecap="round" opacity="0.5"/>
+  </g>
+
+  <!-- Sun circle -->
+  <circle cx="44" cy="32" r="10" fill="url(#sunGrad)" filter="url(#glow)" opacity="0.9"/>
+
+  <!-- Acacia tree trunk -->
+  <rect x="42" y="52" width="4" height="22" fill="#8B4513" rx="1"/>
+
+  <!-- Acacia branches -->
+  <line x1="44" y1="52" x2="28" y2="42" stroke="#5C2C0A" stroke-width="2" stroke-linecap="round"/>
+  <line x1="44" y1="48" x2="60" y2="40" stroke="#5C2C0A" stroke-width="2" stroke-linecap="round"/>
+  <line x1="44" y1="52" x2="20" y2="50" stroke="#5C2C0A" stroke-width="1.5" stroke-linecap="round"/>
+  <line x1="44" y1="48" x2="68" y2="48" stroke="#5C2C0A" stroke-width="1.5" stroke-linecap="round"/>
+
+  <!-- Acacia flat canopy (characteristic flat-top shape) -->
+  <ellipse cx="25" cy="40" rx="14" ry="5" fill="#1B4D2E" opacity="0.95"/>
+  <ellipse cx="60" cy="38" rx="13" ry="5" fill="#1B4D2E" opacity="0.95"/>
+  <ellipse cx="44" cy="36" rx="18" ry="6" fill="#2D6A42" opacity="0.95"/>
+  <ellipse cx="20" cy="49" rx="9" ry="4" fill="#1B4D2E" opacity="0.9"/>
+  <ellipse cx="68" cy="47" rx="9" ry="4" fill="#1B4D2E" opacity="0.9"/>
+
+  <!-- Ground / horizon line -->
+  <line x1="8" y1="74" x2="88" y2="74" stroke="#FF5733" stroke-width="1" opacity="0.4"/>
+
+  <!-- Savannah grass silhouettes -->
+  <g fill="#3D2010" opacity="0.6">
+    <rect x="10" y="70" width="2" height="6" rx="1"/>
+    <rect x="14" y="68" width="2" height="8" rx="1"/>
+    <rect x="72" y="70" width="2" height="6" rx="1"/>
+    <rect x="76" y="68" width="2" height="8" rx="1"/>
+    <rect x="80" y="71" width="2" height="5" rx="1"/>
+  </g>
+
+  <!-- Maasai geometric pattern bar - top -->
+  <g>
+    <rect x="92" y="14" width="220" height="2" fill="url(#sunGrad)" rx="1" opacity="0.4"/>
+  </g>
+
+  <!-- Main Logo Text: OLEPOLOS -->
+  <text x="102" y="46"
+    font-family="Georgia, 'Times New Roman', serif"
+    font-size="28"
+    font-weight="700"
+    letter-spacing="5"
+    fill="url(#textGrad)"
+    filter="url(#glow)">OLEPOLOS</text>
+
+  <!-- Thin divider line -->
+  <rect x="102" y="52" width="208" height="1.5" fill="url(#sunGrad)" rx="1" opacity="0.6"/>
+
+  <!-- Subtitle: CAMPSITE -->
+  <text x="106" y="66"
+    font-family="'Arial', sans-serif"
+    font-size="10"
+    font-weight="400"
+    letter-spacing="8"
+    fill="#E8C87A"
+    opacity="0.9">CAMPSITE</text>
+
+  <!-- Location text -->
+  <text x="106" y="79"
+    font-family="'Arial', sans-serif"
+    font-size="7.5"
+    font-weight="300"
+    letter-spacing="3"
+    fill="#B8956A"
+    opacity="0.75">MAJI MOTO · MAASAI MARA · KENYA</text>
+
+  <!-- Small Maasai triangle pattern decoration -->
+  <g fill="#FF5733" opacity="0.55">
+    <polygon points="292,16 296,22 288,22"/>
+    <polygon points="300,16 304,22 296,22"/>
+    <polygon points="308,16 312,22 304,22"/>
+  </g>
+</svg>

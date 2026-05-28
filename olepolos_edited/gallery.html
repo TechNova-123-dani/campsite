@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gallery | Olepolos Campsite — Photos of Maasai Mara Kenya</title>
+  <meta name="description" content="Browse the Olepolos Campsite photo gallery — wildlife, Maasai culture, bush camping, hot springs, and the stunning landscapes of Maji Moto, Maasai Mara.">
+  <link rel="stylesheet" href="css/styles.css">
+  <style>
+    .hero-gallery { background-image: url('images/IMG-20260525-WA0073.jpg'); }
+    .gallery-filters {
+      display: flex; gap: 0.75rem; flex-wrap: wrap;
+      justify-content: center; margin-bottom: 3rem;
+    }
+    .filter-btn {
+      font-family: var(--font-accent); font-size: 0.68rem;
+      letter-spacing: 0.2em; text-transform: uppercase;
+      padding: 0.6rem 1.4rem; border-radius: 30px;
+      border: 1px solid rgba(255,255,255,0.12);
+      color: var(--sand); background: transparent;
+      cursor: pointer; transition: var(--transition);
+    }
+    .filter-btn:hover, .filter-btn.active {
+      background: linear-gradient(135deg, var(--sunset), var(--gold));
+      color: white; border-color: transparent;
+    }
+    .masonry-grid {
+      columns: 3; column-gap: 1rem;
+    }
+    .masonry-item {
+      break-inside: avoid; margin-bottom: 1rem;
+      border-radius: var(--radius-lg); overflow: hidden;
+      position: relative; cursor: pointer;
+    }
+    .masonry-item img {
+      width: 100%; display: block;
+      transition: transform 0.6s ease;
+    }
+    .masonry-item:hover img { transform: scale(1.05); }
+    .masonry-item-overlay {
+      position: absolute; inset: 0;
+      background: rgba(26,20,16,0);
+      transition: background 0.3s ease;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .masonry-item:hover .masonry-item-overlay { background: rgba(26,20,16,0.45); }
+    .masonry-zoom {
+      color: white; font-size: 2rem; opacity: 0;
+      transition: opacity 0.3s ease; transform: scale(0.7);
+      transition: all 0.3s ease;
+    }
+    .masonry-item:hover .masonry-zoom { opacity: 1; transform: scale(1); }
+    .gallery-grid-section {
+      display: grid; grid-template-columns: repeat(4,1fr); gap: 1rem;
+      margin-top: 1rem;
+    }
+    .gallery-grid-item {
+      aspect-ratio: 1; border-radius: var(--radius);
+      overflow: hidden; position: relative; cursor: pointer;
+    }
+    .gallery-grid-item img { width:100%; height:100%; object-fit:cover; transition: transform 0.5s ease; }
+    .gallery-grid-item:hover img { transform: scale(1.08); }
+    .gallery-grid-item.tall { grid-row: span 2; aspect-ratio: unset; }
+    .gallery-grid-item.wide { grid-column: span 2; aspect-ratio: 2/1; }
+    @media(max-width:900px) { .masonry-grid { columns: 2; } .gallery-grid-section { grid-template-columns: repeat(2,1fr); } }
+    @media(max-width:580px) { .masonry-grid { columns: 1; } .gallery-grid-section { grid-template-columns: 1fr 1fr; } .gallery-grid-item.wide { grid-column: span 1; aspect-ratio: 1; } }
+  </style>
+</head>
+<body>
+<div class="scroll-progress"></div>
+<nav class="navbar scrolled" id="navbar">
+  <a href="index.html" class="nav-logo">
+    <img src="images/logo.svg" alt="Olepolos Campsite Logo">
+  </a>
+  <div class="nav-links">
+    <a href="index.html">Home</a><a href="about.html">About</a><a href="experiences.html">Experiences</a>
+    <a href="accommodation.html">Stay</a><a href="walking-safaris.html">Safaris</a>
+    <a href="gallery.html" class="active">Gallery</a><a href="pricing.html">Pricing</a><a href="contact.html">Contact</a>
+    <a href="#" class="nav-cta" data-book>Book Now</a>
+  </div>
+  <div class="nav-hamburger" onclick="openMenu()"><span></span><span></span><span></span></div>
+</nav>
+<div class="nav-mobile-menu"><span class="nav-close">✕</span>
+  <a href="index.html">Home</a><a href="about.html">About</a><a href="experiences.html">Experiences</a>
+  <a href="accommodation.html">Accommodation</a><a href="walking-safaris.html">Walking Safaris</a>
+  <a href="trekking.html">Trekking</a><a href="maasai-culture.html">Maasai Culture</a>
+  <a href="gallery.html">Gallery</a><a href="pricing.html">Pricing</a>
+  <a href="transport.html">Transport</a><a href="community.html">Community</a>
+  <a href="contact.html">Contact</a><a href="booking.html" style="color:var(--gold);">📅 Book Now</a>
+</div>
+<div class="nav-overlay"></div>
+
+<section class="page-hero hero-gallery">
+  <div class="page-hero-content container">
+    <div class="breadcrumb"><a href="index.html">Home</a><span>/</span>Gallery</div>
+    <div class="section-eyebrow">Visual Stories</div>
+    <h1 class="section-title" style="font-size:clamp(2.5rem,6vw,4.5rem);">The <em>Gallery</em></h1>
+    <p style="font-size:1.05rem;color:var(--sand-light);max-width:560px;line-height:1.7;">A visual journey through Olepolos Campsite and the magnificent Maasai Mara — through the eyes of our guests and guides.</p>
+  </div>
+</section>
+
+<!-- FEATURED HERO IMAGES -->
+<section style="background:var(--charcoal);padding:5rem 0 0;">
+  <div class="container">
+        <div style="display:grid;grid-template-columns:2fr 1fr 1fr;grid-template-rows:280px 280px;gap:1rem;" data-aos="fade-up">
+      <div style="grid-row:span 2;border-radius:var(--radius-xl);overflow:hidden;position:relative;cursor:pointer;">
+        <img src="images/IMG-20260525-WA0104.jpg" class="gallery-img" alt="Mara Sunset with Cactus Silhouette" style="width:100%;height:100%;object-fit:cover;transition:transform 0.6s ease;">
+        <div style="position:absolute;bottom:1.5rem;left:1.5rem;background:rgba(8,13,20,0.85);backdrop-filter:blur(8px);border-radius:8px;padding:0.5rem 1rem;">
+          <span style="font-family:var(--font-accent);font-size:0.65rem;letter-spacing:0.2em;text-transform:uppercase;color:var(--amber);">Mara Sunset</span>
+        </div>
+      </div>
+      <div style="border-radius:var(--radius-lg);overflow:hidden;cursor:pointer;"><img src="images/IMG-20260525-WA0073.jpg" class="gallery-img" alt="Lions in Maasai Mara" style="width:100%;height:100%;object-fit:cover;transition:transform 0.6s ease;"></div>
+      <div style="border-radius:var(--radius-lg);overflow:hidden;cursor:pointer;"><img src="images/IMG-20260525-WA0090.jpg" class="gallery-img" alt="Elephant Family" style="width:100%;height:100%;object-fit:cover;transition:transform 0.6s ease;"></div>
+      <div style="border-radius:var(--radius-lg);overflow:hidden;cursor:pointer;"><img src="images/IMG-20260525-WA0096.jpg" class="gallery-img" alt="Walking Safari" style="width:100%;height:100%;object-fit:cover;transition:transform 0.6s ease;"></div>
+      <div style="border-radius:var(--radius-lg);overflow:hidden;cursor:pointer;"><img src="images/IMG-20260525-WA0101.jpg" class="gallery-img" alt="Maasai Warriors" style="width:100%;height:100%;object-fit:cover;transition:transform 0.6s ease;"></div>
+    </div>
+  </div>
+</section>
+
+<!-- MAIN GALLERY -->
+<section style="background:var(--charcoal);padding:5rem 0 8rem;">
+  <div class="container">
+    <div class="text-center" data-aos="fade-up" style="margin-bottom:3rem;">
+      <div class="section-eyebrow">All Photos</div>
+      <h2 class="section-title" style="font-size:2.5rem;">The Full <em>Collection</em></h2>
+    </div>
+
+    <div class="gallery-filters" data-aos="fade-up">
+      <button class="filter-btn active" onclick="filterGallery('all',this)">All Photos</button>
+      <button class="filter-btn" onclick="filterGallery('campsite',this)">Campsite</button>
+      <button class="filter-btn" onclick="filterGallery('nature',this)">Nature</button>
+      <button class="filter-btn" onclick="filterGallery('culture',this)">Culture</button>
+      <button class="filter-btn" onclick="filterGallery('dining',this)">Dining</button>
+    </div>
+
+    <div class="masonry-grid" id="galleryGrid" data-aos="fade-up">
+      <div class="masonry-item" data-cat="wildlife" data-aos="fade-in" data-aos-delay="0"><img src="images/IMG-20260525-WA0073.jpg" class="gallery-img" alt="Lions in the Maasai Mara" loading="lazy"><div class="masonry-item-overlay"><div class="masonry-zoom">🔍</div></div></div>
+      <div class="masonry-item" data-cat="wildlife" data-aos="fade-in" data-aos-delay="80"><img src="images/IMG-20260525-WA0082.jpg" class="gallery-img" alt="Topi Antelope on the Plains" loading="lazy"><div class="masonry-item-overlay"><div class="masonry-zoom">🔍</div></div></div>
+      <div class="masonry-item" data-cat="wildlife" data-aos="fade-in" data-aos-delay="160"><img src="images/IMG-20260525-WA0090.jpg" class="gallery-img" alt="Elephant Family Crossing" loading="lazy"><div class="masonry-item-overlay"><div class="masonry-zoom">🔍</div></div></div>
+      <div class="masonry-item" data-cat="wildlife" data-aos="fade-in" data-aos-delay="240"><img src="images/IMG-20260525-WA0091.jpg" class="gallery-img" alt="Land Cruiser Safari with Lion" loading="lazy"><div class="masonry-item-overlay"><div class="masonry-zoom">🔍</div></div></div>
+      <div class="masonry-item" data-cat="walking" data-aos="fade-in" data-aos-delay="320"><img src="images/IMG-20260525-WA0074.jpg" class="gallery-img" alt="Maasai Walk with Guests" loading="lazy"><div class="masonry-item-overlay"><div class="masonry-zoom">🔍</div></div></div>
+      <div class="masonry-item" data-cat="trekking" data-aos="fade-in" data-aos-delay="400"><img src="images/IMG-20260525-WA0075.jpg" class="gallery-img" alt="Trekking the Red Earth Trails" loading="lazy"><div class="masonry-item-overlay"><div class="masonry-zoom">🔍</div></div></div>
+      <div class="masonry-item" data-cat="trekking" data-aos="fade-in" data-aos-delay="0"><img src="images/IMG-20260525-WA0076.jpg" class="gallery-img" alt="Guide & Guests at the Summit" loading="lazy"><div class="masonry-item-overlay"><div class="masonry-zoom">🔍</div></div></div>
+      <div class="masonry-item" data-cat="trekking" data-aos="fade-in" data-aos-delay="80"><img src="images/IMG-20260525-WA0088.jpg" class="gallery-img" alt="Family Trekking Adventure" loading="lazy"><div class="masonry-item-overlay"><div class="masonry-zoom">🔍</div></div></div>
+      <div class="masonry-item" data-cat="trekking" data-aos="fade-in" data-aos-delay="160"><img src="images/IMG-20260525-WA0093.jpg" class="gallery-img" alt="Rocky Terrain Expedition" loading="lazy"><div class="masonry-item-overlay"><div class="masonry-zoom">🔍</div></div></div>
+      <div class="masonry-item" data-cat="walking" data-aos="fade-in" data-aos-delay="240"><img src="images/IMG-20260525-WA0096.jpg" class="gallery-img" alt="Maasai Guides on Walking Safari" loading="lazy"><div class="masonry-item-overlay"><div class="masonry-zoom">🔍</div></div></div>
+      <div class="masonry-item" data-cat="walking" data-aos="fade-in" data-aos-delay="320"><img src="images/IMG-20260525-WA0099.jpg" class="gallery-img" alt="Family Walking to Camp" loading="lazy"><div class="masonry-item-overlay"><div class="masonry-zoom">🔍</div></div></div>
+      <div class="masonry-item" data-cat="walking" data-aos="fade-in" data-aos-delay="400"><img src="images/IMG-20260525-WA0103.jpg" class="gallery-img" alt="Bush Walk with Maasai Warrior" loading="lazy"><div class="masonry-item-overlay"><div class="masonry-zoom">🔍</div></div></div>
+      <div class="masonry-item" data-cat="walking" data-aos="fade-in" data-aos-delay="0"><img src="images/IMG-20260525-WA0106.jpg" class="gallery-img" alt="Children on Nature Walk" loading="lazy"><div class="masonry-item-overlay"><div class="masonry-zoom">🔍</div></div></div>
+      <div class="masonry-item" data-cat="culture" data-aos="fade-in" data-aos-delay="80"><img src="images/IMG-20260525-WA0083.jpg" class="gallery-img" alt="Community Day with Maasai Village" loading="lazy"><div class="masonry-item-overlay"><div class="masonry-zoom">🔍</div></div></div>
+      <div class="masonry-item" data-cat="culture" data-aos="fade-in" data-aos-delay="160"><img src="images/IMG-20260525-WA0086.jpg" class="gallery-img" alt="Guest Spear Throwing Training" loading="lazy"><div class="masonry-item-overlay"><div class="masonry-zoom">🔍</div></div></div>
+      <div class="masonry-item" data-cat="culture" data-aos="fade-in" data-aos-delay="240"><img src="images/IMG-20260525-WA0100.jpg" class="gallery-img" alt="Maasai Woman at Sunrise" loading="lazy"><div class="masonry-item-overlay"><div class="masonry-zoom">🔍</div></div></div>
+      <div class="masonry-item" data-cat="culture" data-aos="fade-in" data-aos-delay="320"><img src="images/IMG-20260525-WA0101.jpg" class="gallery-img" alt="Maasai Warriors — The Moran" loading="lazy"><div class="masonry-item-overlay"><div class="masonry-zoom">🔍</div></div></div>
+      <div class="masonry-item" data-cat="culture" data-aos="fade-in" data-aos-delay="400"><img src="images/IMG-20260525-WA0102.jpg" class="gallery-img" alt="Traditional Maasai Beadwork" loading="lazy"><div class="masonry-item-overlay"><div class="masonry-zoom">🔍</div></div></div>
+      <div class="masonry-item" data-cat="campsite" data-aos="fade-in" data-aos-delay="0"><img src="images/IMG-20260525-WA0080.jpg" class="gallery-img" alt="Eco-Friendly Solar Campsite" loading="lazy"><div class="masonry-item-overlay"><div class="masonry-zoom">🔍</div></div></div>
+      <div class="masonry-item" data-cat="campsite" data-aos="fade-in" data-aos-delay="80"><img src="images/IMG-20260525-WA0092.jpg" class="gallery-img" alt="Authentic Bush Accommodation" loading="lazy"><div class="masonry-item-overlay"><div class="masonry-zoom">🔍</div></div></div>
+      <div class="masonry-item" data-cat="campsite" data-aos="fade-in" data-aos-delay="160"><img src="images/IMG-20260525-WA0097.jpg" class="gallery-img" alt="Bush Kitchen & Dining Setup" loading="lazy"><div class="masonry-item-overlay"><div class="masonry-zoom">🔍</div></div></div>
+      <div class="masonry-item" data-cat="campsite" data-aos="fade-in" data-aos-delay="240"><img src="images/IMG-20260525-WA0098.jpg" class="gallery-img" alt="Land Cruiser at Olepolos Camp" loading="lazy"><div class="masonry-item-overlay"><div class="masonry-zoom">🔍</div></div></div>
+      <div class="masonry-item" data-cat="campsite" data-aos="fade-in" data-aos-delay="320"><img src="images/IMG-20260525-WA0009.jpg" class="gallery-img" alt="Campsite Entrance at Dawn" loading="lazy"><div class="masonry-item-overlay"><div class="masonry-zoom">🔍</div></div></div>
+      <div class="masonry-item" data-cat="campsite" data-aos="fade-in" data-aos-delay="400"><img src="images/IMG-20260525-WA0010.jpg" class="gallery-img" alt="Morning at the Campsite" loading="lazy"><div class="masonry-item-overlay"><div class="masonry-zoom">🔍</div></div></div>
+      <div class="masonry-item" data-cat="nature" data-aos="fade-in" data-aos-delay="0"><img src="images/IMG-20260525-WA0079.jpg" class="gallery-img" alt="Golden Savannah Landscape" loading="lazy"><div class="masonry-item-overlay"><div class="masonry-zoom">🔍</div></div></div>
+      <div class="masonry-item" data-cat="nature" data-aos="fade-in" data-aos-delay="80"><img src="images/IMG-20260525-WA0104.jpg" class="gallery-img" alt="Cactus Silhouette at Sunset" loading="lazy"><div class="masonry-item-overlay"><div class="masonry-zoom">🔍</div></div></div>
+      <div class="masonry-item" data-cat="nature" data-aos="fade-in" data-aos-delay="160"><img src="images/IMG-20260525-WA0094.jpg" class="gallery-img" alt="Mara Plains at Midday" loading="lazy"><div class="masonry-item-overlay"><div class="masonry-zoom">🔍</div></div></div>
+      <div class="masonry-item" data-cat="nature" data-aos="fade-in" data-aos-delay="240"><img src="images/IMG-20260525-WA0095.jpg" class="gallery-img" alt="Hilltop View of the Mara" loading="lazy"><div class="masonry-item-overlay"><div class="masonry-zoom">🔍</div></div></div>
+      <div class="masonry-item" data-cat="dining" data-aos="fade-in" data-aos-delay="320"><img src="images/IMG-20260525-WA0014.jpg" class="gallery-img" alt="Guests at Bush Breakfast" loading="lazy"><div class="masonry-item-overlay"><div class="masonry-zoom">🔍</div></div></div>
+      <div class="masonry-item" data-cat="dining" data-aos="fade-in" data-aos-delay="400"><img src="images/IMG-20260525-WA0089.jpg" class="gallery-img" alt="Communal Dining Experience" loading="lazy"><div class="masonry-item-overlay"><div class="masonry-zoom">🔍</div></div></div>
+      <div class="masonry-item" data-cat="nature" data-aos="fade-in" data-aos-delay="0"><img src="images/IMG-20260525-WA0085.jpg" class="gallery-img" alt="Sunset Viewing at Camp" loading="lazy"><div class="masonry-item-overlay"><div class="masonry-zoom">🔍</div></div></div>
+      <div class="masonry-item" data-cat="campsite" data-aos="fade-in" data-aos-delay="80"><img src="images/IMG-20260525-WA0084.jpg" class="gallery-img" alt="Evening at the Campfire" loading="lazy"><div class="masonry-item-overlay"><div class="masonry-zoom">🔍</div></div></div>
+      <div class="masonry-item" data-cat="nature" data-aos="fade-in" data-aos-delay="160"><img src="images/IMG-20260525-WA0081.jpg" class="gallery-img" alt="Nature Walk Through Bush" loading="lazy"><div class="masonry-item-overlay"><div class="masonry-zoom">🔍</div></div></div>
+      <div class="masonry-item" data-cat="nature" data-aos="fade-in" data-aos-delay="240"><img src="images/IMG-20260525-WA0078.jpg" class="gallery-img" alt="Maasai Mara Wilderness" loading="lazy"><div class="masonry-item-overlay"><div class="masonry-zoom">🔍</div></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- VIDEO GALLERY SECTION -->
+<section style="background:var(--night);padding:5rem 0 0;">
+  <div class="container">
+    <div class="text-center" data-aos="fade-up" style="margin-bottom:3rem;">
+      <div class="section-eyebrow">Video Gallery</div>
+      <h2 class="section-title" style="font-size:2.5rem;">The Mara in <em>Motion</em></h2>
+      <p class="section-subtitle">Watch Olepolos come alive — wildlife, culture, trekking and more.</p>
+    </div>
+    <div style="display:grid;grid-template-columns:repeat(2,1fr);gap:1.25rem;" data-aos="fade-up">
+      <div style="border-radius:var(--radius-xl);overflow:hidden;border:1px solid rgba(255,195,0,0.15);position:relative;background:var(--night-mid);">
+        <video controls muted preload="metadata" style="width:100%;height:100%;max-height:320px;object-fit:cover;display:block;">
+          <source src="videos/VID-20260525-WA0023.mp4" type="video/mp4">
+        </video>
+        <div style="padding:1rem 1.25rem;background:rgba(8,13,20,0.85);">
+          <span style="font-family:var(--font-accent);font-size:0.65rem;letter-spacing:0.2em;text-transform:uppercase;color:var(--amber);">🦁 Wildlife Encounter</span>
+        </div>
+      </div>
+      <div style="border-radius:var(--radius-xl);overflow:hidden;border:1px solid rgba(255,195,0,0.15);position:relative;background:var(--night-mid);">
+        <video controls muted preload="metadata" style="width:100%;height:100%;max-height:320px;object-fit:cover;display:block;">
+          <source src="videos/VID-20260525-WA0064.mp4" type="video/mp4">
+        </video>
+        <div style="padding:1rem 1.25rem;background:rgba(8,13,20,0.85);">
+          <span style="font-family:var(--font-accent);font-size:0.65rem;letter-spacing:0.2em;text-transform:uppercase;color:var(--amber);">🥾 Walking Safari in Action</span>
+        </div>
+      </div>
+      <div style="border-radius:var(--radius-xl);overflow:hidden;border:1px solid rgba(255,195,0,0.15);position:relative;background:var(--night-mid);">
+        <video controls muted preload="metadata" style="width:100%;height:100%;max-height:320px;object-fit:cover;display:block;">
+          <source src="videos/VID-20260525-WA0065.mp4" type="video/mp4">
+        </video>
+        <div style="padding:1rem 1.25rem;background:rgba(8,13,20,0.85);">
+          <span style="font-family:var(--font-accent);font-size:0.65rem;letter-spacing:0.2em;text-transform:uppercase;color:var(--amber);">🏺 Maasai Culture Experience</span>
+        </div>
+      </div>
+      <div style="border-radius:var(--radius-xl);overflow:hidden;border:1px solid rgba(255,195,0,0.15);position:relative;background:var(--night-mid);">
+        <video controls muted preload="metadata" style="width:100%;height:100%;max-height:320px;object-fit:cover;display:block;">
+          <source src="videos/VID-20260525-WA0066.mp4" type="video/mp4">
+        </video>
+        <div style="padding:1rem 1.25rem;background:rgba(8,13,20,0.85);">
+          <span style="font-family:var(--font-accent);font-size:0.65rem;letter-spacing:0.2em;text-transform:uppercase;color:var(--amber);">⛺ Life at Olepolos Campsite</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section style="background:var(--brown-dark);padding:6rem 0;text-align:center;">
+  <div class="container" data-aos="zoom-in">
+    <div class="section-eyebrow" style="justify-content:center;">Write Your Own Story</div>
+    <h2 class="section-title">Your Photos <em>Could Be Here</em></h2>
+    <p style="font-size:1rem;color:var(--sand);max-width:480px;margin:0 auto 2rem;line-height:1.7;">Every guest creates their own unforgettable album. Book your visit and make memories that will last a lifetime.</p>
+    <a href="#" class="btn btn-primary" data-book>🦁 Book Your Visit →</a>
+  </div>
+</section>
+
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">        <div><img class="footer-logo-img" src="images/logo.svg" alt="Olepolos Campsite Logo"></div>
+        <div class="footer-logo-sub">Maji Moto · Maasai Mara · Kenya</div><p>Authentic eco-tourism in the heart of Maji Moto, Maasai Mara.</p><div class="footer-social"><a href="#">f</a><a href="#">ig</a><a href="#">ta</a><a href="https://wa.me/254725259186">wa</a></div></div>
+      <div class="footer-col"><h4>Explore</h4><ul><li><a href="about.html">Our Story</a></li><li><a href="experiences.html">Experiences</a></li><li><a href="accommodation.html">Accommodation</a></li><li><a href="walking-safaris.html">Walking Safaris</a></li><li><a href="trekking.html">Trekking</a></li></ul></div>
+      <div class="footer-col"><h4>Plan</h4><ul><li><a href="pricing.html">Pricing</a></li><li><a href="transport.html">Transport</a></li><li><a href="gallery.html">Gallery</a></li><li><a href="booking.html">Book Now</a></li><li><a href="contact.html">Contact</a></li></ul></div>
+      <div class="footer-col"><h4>Contact</h4><div class="footer-contact-item"><span class="footer-contact-icon">📍</span><p>Maji Moto, Maasai Mara, Kenya</p></div><div class="footer-contact-item"><span class="footer-contact-icon">📞</span><p><a href="tel:+254725259186">+254 725 259186</a></p></div><div class="footer-contact-item"><span class="footer-contact-icon">✉️</span><p><a href="mailto:olepoloscampsite@gmail.com">olepoloscampsite@gmail.com</a></p></div></div>
+    </div>
+        <div class="footer-bottom">
+      <p>© 2025 Olepolos Campsite. All rights reserved. Maji Moto, Maasai Mara, Kenya.</p>
+      <div class="footer-powered">Powered by <a href="https://meitatech.co.ke" target="_blank">MeitaTech Solutions</a></div>
+      <div class="footer-bottom-links">
+        <a href="#">Privacy</a>
+        <a href="#">Terms</a>
+        <a href="contact.html">Contact</a>
+      </div>
+    </div>
+  </div>
+</footer>
+<a href="https://wa.me/254725259186?text=Hello%20Olepolos%20Campsite%2C%20I%20would%20like%20to%20book%20a%20visit." class="whatsapp-float" target="_blank"><svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg></a>
+<button class="theme-toggle">☀️</button>
+<div class="modal-overlay" id="bookingModal"><div class="modal"><button class="modal-close">✕</button><div class="modal-eyebrow">Reserve Your Spot</div><h2 class="modal-title">Book Your Visit</h2><p class="modal-sub">Continue your booking on WhatsApp.</p><form id="bookingForm"><div class="form-row"><div class="form-group"><label class="form-label">Name</label><input class="form-input" name="name" type="text" placeholder="Your name" required></div><div class="form-group"><label class="form-label">Country</label><input class="form-input" name="country" type="text" placeholder="Your country" required></div></div><div class="form-row"><div class="form-group"><label class="form-label">Check-in</label><input class="form-input" name="checkin" type="date" required></div><div class="form-group"><label class="form-label">Check-out</label><input class="form-input" name="checkout" type="date" required></div></div><div class="form-row"><div class="form-group"><label class="form-label">Guests</label><input class="form-input" name="guests" type="number" min="1" placeholder="2" required></div><div class="form-group"><label class="form-label">Experience</label><select class="form-select" name="experience" required><option value="">Select</option><option>Full Board</option><option>Walking Safari</option><option>Bush Camping</option><option>Cultural Experience</option><option>Multiple Experiences</option></select></div></div><button type="submit" class="btn btn-primary" style="width:100%;justify-content:center;margin-top:0.5rem;">💬 Continue To WhatsApp</button></form></div></div>
+<script src="js/main.js"></script>
+<script>
+function filterGallery(cat, btn) {
+  document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  document.querySelectorAll('.masonry-item').forEach(item => {
+    if (cat === 'all' || item.getAttribute('data-cat') === cat) {
+      item.style.display = 'block';
+    } else {
+      item.style.display = 'none';
+    }
+  });
+}
+</script>
+</body></html>

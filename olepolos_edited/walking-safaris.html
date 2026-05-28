@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Walking Safaris | Olepolos Campsite — Maasai Mara Walking Safari Kenya</title>
+  <meta name="description" content="Experience world-class walking safaris from Olepolos Campsite. Walk directly into the Maasai Mara with expert Maasai guides. 110 USD including porters and community fee.">
+  <link rel="stylesheet" href="css/styles.css">
+  <style>
+    .hero-walking { background-image: url('images/IMG-20260525-WA0096.jpg'); }
+    .safari-step {
+      display: grid; grid-template-columns: 80px 1fr; gap: 2rem;
+      align-items: flex-start; margin-bottom: 3rem;
+    }
+    .step-num {
+      width: 70px; height: 70px; border-radius: 50%;
+      background: linear-gradient(135deg, var(--sunset), var(--gold));
+      display: flex; align-items: center; justify-content: center;
+      font-family: var(--font-display); font-size: 1.4rem; color: white;
+      font-weight: 700; flex-shrink: 0; box-shadow: var(--shadow-gold);
+    }
+    .step-title { font-family: var(--font-heading); font-size: 1.4rem; color: var(--ivory); margin-bottom: 0.5rem; }
+    .step-text { font-size: 0.9rem; line-height: 1.8; color: var(--sand); }
+    .price-hero {
+      background: linear-gradient(135deg, rgba(232,101,10,0.15), rgba(201,151,58,0.1));
+      border: 1px solid rgba(201,151,58,0.3);
+      border-radius: var(--radius-xl); padding: 3rem;
+      text-align: center; position: relative; overflow: hidden;
+    }
+    .price-hero::before {
+      content: ''; position: absolute; inset: 0;
+      background: radial-gradient(ellipse at center, rgba(232,101,10,0.08) 0%, transparent 70%);
+    }
+    .price-big { font-family: var(--font-display); font-size: 4rem; font-weight: 700; color: var(--gold); line-height: 1; }
+    .compass-section {
+      background: var(--charcoal-mid); padding: 8rem 0;
+    }
+    .route-map {
+      background: rgba(255,255,255,0.03);
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: var(--radius-xl); padding: 3rem;
+      position: relative;
+    }
+    .route-line {
+      position: absolute; top: 50%; left: 3rem; right: 3rem;
+      height: 2px; background: linear-gradient(90deg, var(--sunset), var(--gold));
+    }
+    .route-stops { display: flex; justify-content: space-between; position: relative; z-index: 2; }
+    .route-stop { text-align: center; }
+    .route-dot {
+      width: 16px; height: 16px; border-radius: 50%;
+      background: var(--gold); margin: 0 auto 0.75rem;
+      border: 3px solid var(--charcoal);
+      box-shadow: 0 0 0 3px var(--gold);
+    }
+    .route-label { font-family: var(--font-accent); font-size: 0.65rem; letter-spacing: 0.15em; text-transform: uppercase; color: var(--sand); }
+    .wildlife-grid { display: grid; grid-template-columns: repeat(4,1fr); gap: 1rem; margin-top: 3rem; }
+    .wildlife-tag {
+      background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.08);
+      border-radius: var(--radius); padding: 1.25rem; text-align: center;
+      transition: var(--transition);
+    }
+    .wildlife-tag:hover { border-color: rgba(201,151,58,0.3); transform: translateY(-4px); }
+    .wildlife-emoji { font-size: 2rem; display: block; margin-bottom: 0.5rem; }
+    .wildlife-name { font-family: var(--font-accent); font-size: 0.7rem; letter-spacing: 0.15em; text-transform: uppercase; color: var(--sand); }
+    @media(max-width:768px) { .wildlife-grid { grid-template-columns:repeat(2,1fr); } }
+    @media(max-width:480px) { .safari-step { grid-template-columns:1fr; } }
+  </style>
+</head>
+<body>
+<div class="scroll-progress"></div>
+<nav class="navbar scrolled" id="navbar">
+  <a href="index.html" class="nav-logo">
+    <img src="images/logo.svg" alt="Olepolos Campsite Logo">
+  </a>
+  <div class="nav-links">
+    <a href="index.html">Home</a><a href="about.html">About</a><a href="experiences.html">Experiences</a>
+    <a href="accommodation.html">Stay</a><a href="walking-safaris.html" class="active">Safaris</a>
+    <a href="gallery.html">Gallery</a><a href="pricing.html">Pricing</a><a href="contact.html">Contact</a>
+    <a href="#" class="nav-cta" data-book>Book Now</a>
+  </div>
+  <div class="nav-hamburger" onclick="openMenu()"><span></span><span></span><span></span></div>
+</nav>
+<div class="nav-mobile-menu"><span class="nav-close">✕</span>
+  <a href="index.html">Home</a><a href="about.html">About</a><a href="experiences.html">Experiences</a>
+  <a href="accommodation.html">Accommodation</a><a href="walking-safaris.html">Walking Safaris</a>
+  <a href="trekking.html">Trekking</a><a href="maasai-culture.html">Maasai Culture</a>
+  <a href="gallery.html">Gallery</a><a href="pricing.html">Pricing</a>
+  <a href="transport.html">Transport</a><a href="community.html">Community</a>
+  <a href="contact.html">Contact</a><a href="booking.html" style="color:var(--gold);">📅 Book Now</a>
+</div>
+<div class="nav-overlay"></div>
+
+<section class="page-hero hero-walking">
+  <div class="page-hero-content container">
+    <div class="breadcrumb"><a href="index.html">Home</a><span>/</span><a href="experiences.html">Experiences</a><span>/</span>Walking Safaris</div>
+    <div class="section-eyebrow">On Foot in the Wild</div>
+    <h1 class="section-title" style="font-size:clamp(2.5rem,6vw,4.5rem);">Walking <em>Safaris</em></h1>
+    <p style="font-size:1.05rem;color:var(--sand-light);max-width:560px;line-height:1.7;">Step into the untamed Maasai Mara on foot. The most intimate, heart-pounding way to experience Africa's greatest wilderness.</p>
+    <div style="display:flex;gap:1rem;margin-top:2rem;flex-wrap:wrap;">
+      <a href="#" class="btn btn-primary" data-book>🥾 Book Walking Safari</a>
+      <span class="tag" style="font-size:0.8rem;padding:0.6rem 1.25rem;">110 USD · Porters Included</span>
+    </div>
+  </div>
+</section>
+
+<!-- INTRO + PRICE -->
+<section style="background:var(--charcoal);padding:8rem 0;">
+  <div class="container">
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:5rem;align-items:center;">
+      <div data-aos="fade-right">
+        <div class="section-eyebrow">The Finest Safari</div>
+        <h2 class="section-title">Walk Where <em>Lions Walk</em></h2>
+        <div class="divider"></div>
+        <p class="section-subtitle">A vehicle safari separates you from Africa. A walking safari puts you inside it. Your heartbeat quickens as giraffe silhouettes appear on the horizon, zebras graze yards away, and your Maasai guide reads the land like a book.</p>
+        <br>
+        <p style="font-size:0.9rem;line-height:1.85;color:var(--sand);margin-bottom:2rem;">Walking directly from the Olepolos campsite, you enter genuine wilderness immediately — no long drives to the park gate. Just you, your guide, and the living, breathing Maasai Mara.</p>
+        <div class="include-list">
+          <div class="include-item"><span class="include-icon">✦</span>Expert Maasai tracker/guide included</div>
+          <div class="include-item"><span class="include-icon">✦</span>Porter services included</div>
+          <div class="include-item"><span class="include-icon">✦</span>Community conservation fee included</div>
+          <div class="include-item"><span class="include-icon">✦</span>Bush lunch option available</div>
+          <div class="include-item"><span class="include-icon">✦</span>Wildlife tracking & identification</div>
+          <div class="include-item"><span class="include-icon">✦</span>Medicinal plant & ecology education</div>
+        </div>
+      </div>
+      <div data-aos="fade-left" data-aos-delay="200">
+        <div class="price-hero">
+          <div style="position:relative;z-index:2;">
+            <div class="section-eyebrow" style="justify-content:center;margin-bottom:1rem;">Walking Safari Price</div>
+            <div class="price-big">$110</div>
+            <div style="font-family:var(--font-display);font-size:1.3rem;color:var(--sand);margin:0.25rem 0 1.5rem;">/ 11,000 KES</div>
+            <div class="divider centered"></div>
+            <div class="include-list" style="text-align:left;margin-top:1.5rem;">
+              <div class="include-item"><span class="include-icon">✅</span>Porters Included</div>
+              <div class="include-item"><span class="include-icon">✅</span>Community Fee Included</div>
+              <div class="include-item"><span class="include-icon">✅</span>Expert Guide Included</div>
+              <div class="include-item"><span class="include-icon">✅</span>Safety Equipment</div>
+            </div>
+            <a href="#" class="btn btn-primary" data-book style="width:100%;justify-content:center;margin-top:1.5rem;">Book This Safari →</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SAFARI JOURNEY -->
+<section class="compass-section">
+  <div class="container">
+    <div class="text-center" data-aos="fade-up" style="margin-bottom:5rem;">
+      <div class="section-eyebrow">The Journey</div>
+      <h2 class="section-title">Your Safari <em>Story</em></h2>
+      <p class="section-subtitle">From the moment you step out of camp to the final sunset — here's how your walking safari unfolds.</p>
+    </div>
+    <div style="max-width:700px;margin:0 auto;">
+      <div class="safari-step" data-aos="fade-up" data-aos-delay="100">
+        <div class="step-num">1</div>
+        <div>
+          <div class="step-title">Dawn Briefing — 5:30 AM</div>
+          <p class="step-text">As the African sky lightens to violet and gold, your Maasai guide briefs you on the day ahead. Safety protocols, wildlife behaviour, and what signs to look for. The bush comes alive at dawn — and so do you.</p>
+        </div>
+      </div>
+      <div class="safari-step" data-aos="fade-up" data-aos-delay="150">
+        <div class="step-num">2</div>
+        <div>
+          <div class="step-title">Step Into the Wild — 6:00 AM</div>
+          <p class="step-text">You walk directly from camp, crossing the threshold into open wilderness. Your guide reads every footprint, broken twig, and bird call. The grasslands stretch to the horizon, alive with possibility.</p>
+        </div>
+      </div>
+      <div class="safari-step" data-aos="fade-up" data-aos-delay="200">
+        <div class="step-num">3</div>
+        <div>
+          <div class="step-title">Wildlife Encounters — Mid-Morning</div>
+          <p class="step-text">Giraffe feeding in acacia groves. Zebra herds parting as you approach. Elephant families moving through valleys. On foot, these encounters are intimate, heart-stirring, and completely unforgettable.</p>
+        </div>
+      </div>
+      <div class="safari-step" data-aos="fade-up" data-aos-delay="250">
+        <div class="step-num">4</div>
+        <div>
+          <div class="step-title">Bush Lunch — Midday</div>
+          <p class="step-text">Your porter carries a lovingly prepared bush picnic. You eat in the shade of an acacia tree, surrounded by the sounds of the wild. Mindfulness finds you here, naturally, without effort.</p>
+        </div>
+      </div>
+      <div class="safari-step" data-aos="fade-up" data-aos-delay="300">
+        <div class="step-num">5</div>
+        <div>
+          <div class="step-title">Team Trekking & Reflection — Afternoon</div>
+          <p class="step-text">Continue exploring, deeper into the terrain. Your guide shares Maasai wisdom about the land, the animals, and the sky. Groups find a profound sense of connection with each other and the Earth.</p>
+        </div>
+      </div>
+      <div class="safari-step" data-aos="fade-up" data-aos-delay="350">
+        <div class="step-num">6</div>
+        <div>
+          <div class="step-title">Sunset Return — Evening</div>
+          <p class="step-text">As the sun melts into the savannah horizon, you walk back to camp. Changed. Quieter inside. The campfire is already lit. You sit with your fellow adventurers, and you don't need to say much — the Mara has done all the talking.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ROUTE MAP VISUAL -->
+<section style="background:var(--charcoal);padding:5rem 0;">
+  <div class="container">
+    <div class="text-center" data-aos="fade-up" style="margin-bottom:3rem;">
+      <div class="section-eyebrow">The Trail</div>
+      <h2 class="section-title" style="font-size:2.2rem;">Safari <em>Route</em></h2>
+    </div>
+    <div class="route-map" data-aos="fade-up">
+      <div class="route-line"></div>
+      <div class="route-stops">
+        <div class="route-stop"><div class="route-dot"></div><div class="route-label">Olepolos<br>Camp</div></div>
+        <div class="route-stop"><div class="route-dot"></div><div class="route-label">Grassland<br>Plains</div></div>
+        <div class="route-stop"><div class="route-dot"></div><div class="route-label">Wildlife<br>Zone</div></div>
+        <div class="route-stop"><div class="route-dot"></div><div class="route-label">Bush<br>Lunch Spot</div></div>
+        <div class="route-stop"><div class="route-dot"></div><div class="route-label">Hot Springs<br>(Optional)</div></div>
+        <div class="route-stop"><div class="route-dot"></div><div class="route-label">Sunset<br>Viewpoint</div></div>
+        <div class="route-stop"><div class="route-dot" style="background:var(--sunset);box-shadow:0 0 0 3px var(--sunset);"></div><div class="route-label">Return<br>to Camp</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WILDLIFE -->
+<section style="background:var(--charcoal-mid);padding:6rem 0;">
+  <div class="container">
+    <div class="text-center" data-aos="fade-up" style="margin-bottom:2rem;">
+      <div class="section-eyebrow">Who You May Meet</div>
+      <h2 class="section-title" style="font-size:2.2rem;">Wildlife of the <em>Mara</em></h2>
+    </div>
+    <div class="wildlife-grid" data-aos="fade-up">
+      <div class="wildlife-tag"><span class="wildlife-emoji">🦁</span><span class="wildlife-name">Lion</span></div>
+      <div class="wildlife-tag"><span class="wildlife-emoji">🐘</span><span class="wildlife-name">Elephant</span></div>
+      <div class="wildlife-tag"><span class="wildlife-emoji">🦒</span><span class="wildlife-name">Giraffe</span></div>
+      <div class="wildlife-tag"><span class="wildlife-emoji">🦓</span><span class="wildlife-name">Zebra</span></div>
+      <div class="wildlife-tag"><span class="wildlife-emoji">🐆</span><span class="wildlife-name">Cheetah</span></div>
+      <div class="wildlife-tag"><span class="wildlife-emoji">🦏</span><span class="wildlife-name">Rhino</span></div>
+      <div class="wildlife-tag"><span class="wildlife-emoji">🦛</span><span class="wildlife-name">Hippo</span></div>
+      <div class="wildlife-tag"><span class="wildlife-emoji">🦅</span><span class="wildlife-name">Vultures</span></div>
+      <div class="wildlife-tag"><span class="wildlife-emoji">🐍</span><span class="wildlife-name">Monitor Lizard</span></div>
+      <div class="wildlife-tag"><span class="wildlife-emoji">🦌</span><span class="wildlife-name">Thomson Gazelle</span></div>
+      <div class="wildlife-tag"><span class="wildlife-emoji">🐊</span><span class="wildlife-name">Nile Crocodile</span></div>
+      <div class="wildlife-tag"><span class="wildlife-emoji">🐦</span><span class="wildlife-name">400+ Bird Species</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIAL + CTA -->
+<section style="background:var(--charcoal);padding:6rem 0;">
+  <div class="container">
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:3rem;align-items:stretch;">
+      <div class="testimonial-card" data-aos="fade-right">
+        <div class="testimonial-stars">★★★★★</div>
+        <p class="testimonial-text">Walking through the Maasai Mara on foot with a genuine Maasai warrior was one of the most profound experiences of my life. When a family of elephants walked within 40 meters of us, everything stood still. I will never forget it.</p>
+        <div class="testimonial-author">
+          <div class="testimonial-avatar">J</div>
+          <div><div class="testimonial-name">James Whitmore</div><div class="testimonial-country">🇬🇧 United Kingdom</div></div>
+        </div>
+      </div>
+      <div style="background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.08);border-radius:var(--radius-xl);padding:3rem;display:flex;flex-direction:column;justify-content:center;text-align:center;" data-aos="fade-left">
+        <div class="section-eyebrow" style="justify-content:center;">Start Your Safari</div>
+        <h3 style="font-family:var(--font-heading);font-size:2rem;color:var(--ivory);margin-bottom:1rem;">Ready to <em>Walk</em> the Mara?</h3>
+        <div class="price-tag" style="justify-content:center;display:flex;margin:1rem 0;">110 USD <span style="margin-left:0.5rem;">/ per person</span></div>
+        <div style="display:flex;flex-direction:column;gap:0.75rem;margin-top:1rem;">
+          <a href="#" class="btn btn-primary" data-book style="justify-content:center;">🥾 Book Walking Safari</a>
+          <a href="contact.html" class="btn btn-outline" style="justify-content:center;">Ask a Question</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">        <div><img class="footer-logo-img" src="images/logo.svg" alt="Olepolos Campsite Logo"></div>
+        <div class="footer-logo-sub">Maji Moto · Maasai Mara · Kenya</div><p>Authentic eco-tourism in the heart of Maji Moto, Maasai Mara.</p><div class="footer-social"><a href="#">f</a><a href="#">ig</a><a href="#">ta</a><a href="https://wa.me/254725259186">wa</a></div></div>
+      <div class="footer-col"><h4>Explore</h4><ul><li><a href="about.html">Our Story</a></li><li><a href="experiences.html">Experiences</a></li><li><a href="accommodation.html">Accommodation</a></li><li><a href="walking-safaris.html">Walking Safaris</a></li><li><a href="trekking.html">Trekking</a></li></ul></div>
+      <div class="footer-col"><h4>Plan</h4><ul><li><a href="pricing.html">Pricing</a></li><li><a href="transport.html">Transport</a></li><li><a href="gallery.html">Gallery</a></li><li><a href="booking.html">Book Now</a></li><li><a href="contact.html">Contact</a></li></ul></div>
+      <div class="footer-col"><h4>Contact</h4><div class="footer-contact-item"><span class="footer-contact-icon">📍</span><p>Maji Moto, Maasai Mara, Kenya</p></div><div class="footer-contact-item"><span class="footer-contact-icon">📞</span><p><a href="tel:+254725259186">+254 725 259186</a></p></div><div class="footer-contact-item"><span class="footer-contact-icon">✉️</span><p><a href="mailto:olepoloscampsite@gmail.com">olepoloscampsite@gmail.com</a></p></div></div>
+    </div>
+        <div class="footer-bottom">
+      <p>© 2025 Olepolos Campsite. All rights reserved. Maji Moto, Maasai Mara, Kenya.</p>
+      <div class="footer-powered">Powered by <a href="https://meitatech.co.ke" target="_blank">MeitaTech Solutions</a></div>
+      <div class="footer-bottom-links">
+        <a href="#">Privacy</a>
+        <a href="#">Terms</a>
+        <a href="contact.html">Contact</a>
+      </div>
+    </div>
+  </div>
+</footer>
+<a href="https://wa.me/254725259186?text=Hello%20Olepolos%20Campsite%2C%20I%20would%20like%20to%20book%20a%20walking%20safari." class="whatsapp-float" target="_blank"><svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg></a>
+<button class="theme-toggle">☀️</button>
+<div class="modal-overlay" id="bookingModal"><div class="modal"><button class="modal-close">✕</button><div class="modal-eyebrow">Reserve Your Safari</div><h2 class="modal-title">Walking Safari</h2><p class="modal-sub">110 USD per person · Porters & community fee included</p><form id="bookingForm"><div class="form-row"><div class="form-group"><label class="form-label">Name</label><input class="form-input" name="name" type="text" placeholder="Your name" required></div><div class="form-group"><label class="form-label">Country</label><input class="form-input" name="country" type="text" placeholder="Your country" required></div></div><div class="form-row"><div class="form-group"><label class="form-label">Safari Date</label><input class="form-input" name="checkin" type="date" required></div><div class="form-group"><label class="form-label">Number of Guests</label><input class="form-input" name="guests" type="number" min="1" placeholder="2" required></div></div><input name="checkout" type="hidden" value="Walking Safari - 1 Day"><input name="experience" type="hidden" value="Walking Safari (110 USD per person)"><button type="submit" class="btn btn-primary" style="width:100%;justify-content:center;margin-top:0.5rem;">💬 Continue To WhatsApp</button></form></div></div>
+<script src="js/main.js"></script>
+</body></html>

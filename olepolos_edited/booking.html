@@ -1,0 +1,486 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Book Now | Olepolos Campsite — Reserve Your Maasai Mara Adventure</title>
+  <meta name="description" content="Book your stay at Olepolos Campsite, Maji Moto, Maasai Mara. Walking safaris, bush camping, full board accommodation and cultural experiences. WhatsApp booking.">
+  <link rel="stylesheet" href="css/styles.css">
+  <style>
+    .hero-booking { background-image: url('images/IMG-20260525-WA0091.jpg'); }
+    .booking-wrap {
+      display: grid; grid-template-columns: 1.2fr 1fr; gap: 4rem; align-items: start;
+    }
+    .booking-form-card {
+      background: rgba(255,255,255,0.03);
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: var(--radius-xl);
+      padding: 3rem; position: sticky; top: 100px;
+    }
+    .booking-summary {
+      background: linear-gradient(135deg, rgba(232,101,10,0.08), rgba(201,151,58,0.05));
+      border: 1px solid rgba(201,151,58,0.2);
+      border-radius: var(--radius-xl); padding: 2rem;
+      margin-bottom: 2rem;
+    }
+    .summary-title {
+      font-family: var(--font-accent); font-size: 0.68rem;
+      letter-spacing: 0.25em; text-transform: uppercase; color: var(--gold);
+      margin-bottom: 1rem;
+    }
+    .summary-item {
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 0.6rem 0;
+      border-bottom: 1px solid rgba(255,255,255,0.05);
+      font-size: 0.85rem;
+    }
+    .summary-item:last-child { border-bottom: none; }
+    .summary-item-label { color: var(--sand); }
+    .summary-item-value { color: var(--ivory); font-weight: 500; }
+    .summary-total {
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 1rem 0 0; margin-top: 0.5rem;
+      border-top: 1px solid rgba(201,151,58,0.2);
+    }
+    .summary-total-label { font-family: var(--font-heading); font-size: 1.1rem; color: var(--ivory); font-weight: 600; }
+    .summary-total-value { font-family: var(--font-display); font-size: 1.5rem; color: var(--gold); font-weight: 700; }
+    .exp-option {
+      position: relative; border: 1px solid rgba(255,255,255,0.08);
+      border-radius: var(--radius-lg); padding: 1.25rem 1.5rem;
+      cursor: pointer; transition: var(--transition);
+      display: flex; align-items: center; gap: 1rem;
+      margin-bottom: 0.75rem;
+    }
+    .exp-option:hover { border-color: rgba(201,151,58,0.3); }
+    .exp-option.selected {
+      border-color: var(--gold); background: rgba(201,151,58,0.08);
+    }
+    .exp-option input[type="radio"] { display: none; }
+    .exp-check {
+      width: 22px; height: 22px; border-radius: 50%;
+      border: 2px solid rgba(255,255,255,0.2);
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0; transition: var(--transition);
+    }
+    .exp-option.selected .exp-check {
+      background: linear-gradient(135deg, var(--sunset), var(--gold));
+      border-color: transparent;
+    }
+    .exp-check-inner { width: 8px; height: 8px; background: white; border-radius: 50%; display: none; }
+    .exp-option.selected .exp-check-inner { display: block; }
+    .exp-option-name { font-family: var(--font-heading); font-size: 1rem; color: var(--ivory); font-weight: 600; }
+    .exp-option-price { font-family: var(--font-accent); font-size: 0.72rem; color: var(--gold); }
+    .exp-option-icon { font-size: 1.5rem; flex-shrink: 0; }
+    .why-book { padding: 2.5rem; background: rgba(255,255,255,0.02); border-radius: var(--radius-xl); border: 1px solid rgba(255,255,255,0.06); }
+    .why-item { display: flex; gap: 0.75rem; align-items: flex-start; margin-bottom: 1.25rem; }
+    .why-icon { color: var(--gold); font-size: 1rem; margin-top: 0.1rem; }
+    .why-text { font-size: 0.875rem; line-height: 1.65; color: var(--sand); }
+    .why-text strong { color: var(--ivory); display: block; font-family: var(--font-heading); }
+    @media(max-width:900px) { .booking-wrap { grid-template-columns: 1fr; } .booking-form-card { position: static; } }
+  </style>
+</head>
+<body>
+<div class="scroll-progress"></div>
+<nav class="navbar scrolled" id="navbar">
+  <a href="index.html" class="nav-logo">
+    <img src="images/logo.svg" alt="Olepolos Campsite Logo">
+  </a>
+  <div class="nav-links">
+    <a href="index.html">Home</a><a href="about.html">About</a><a href="experiences.html">Experiences</a>
+    <a href="accommodation.html">Stay</a><a href="walking-safaris.html">Safaris</a>
+    <a href="gallery.html">Gallery</a><a href="pricing.html">Pricing</a><a href="contact.html">Contact</a>
+    <a href="booking.html" class="nav-cta active">Book Now</a>
+  </div>
+  <div class="nav-hamburger" onclick="openMenu()"><span></span><span></span><span></span></div>
+</nav>
+<div class="nav-mobile-menu"><span class="nav-close">✕</span>
+  <a href="index.html">Home</a><a href="about.html">About</a><a href="experiences.html">Experiences</a>
+  <a href="accommodation.html">Accommodation</a><a href="walking-safaris.html">Walking Safaris</a>
+  <a href="trekking.html">Trekking</a><a href="maasai-culture.html">Maasai Culture</a>
+  <a href="gallery.html">Gallery</a><a href="pricing.html">Pricing</a>
+  <a href="transport.html">Transport</a><a href="community.html">Community</a>
+  <a href="contact.html">Contact</a><a href="booking.html" style="color:var(--gold);">📅 Book Now</a>
+</div>
+<div class="nav-overlay"></div>
+
+<section class="page-hero hero-booking">
+  <div class="particles-wrap"></div>
+  <div class="page-hero-content container">
+    <div class="breadcrumb"><a href="index.html">Home</a><span>/</span>Book Now</div>
+    <div class="section-eyebrow">Your Adventure Starts Here</div>
+    <h1 class="section-title" style="font-size:clamp(2.5rem,6vw,4.5rem);">Book Your <em>Experience</em></h1>
+    <p style="font-size:1.05rem;color:var(--sand-light);max-width:560px;line-height:1.7;">Fill in your details below and we'll connect you directly to our team on WhatsApp to confirm your perfect Maasai Mara adventure.</p>
+  </div>
+</section>
+
+<section style="background:var(--charcoal);padding:8rem 0;">
+  <div class="container">
+    <div class="booking-wrap">
+
+      <!-- BOOKING FORM -->
+      <div>
+        <div class="section-eyebrow">Step 1 of 2</div>
+        <h2 class="section-title" style="font-size:2.2rem;margin-bottom:2rem;">Your <em>Details</em></h2>
+
+        <form id="mainBookingForm">
+          <!-- PERSONAL INFO -->
+          <div style="margin-bottom:2.5rem;">
+            <h3 style="font-family:var(--font-heading);font-size:1.2rem;color:var(--gold);margin-bottom:1.25rem;padding-bottom:0.75rem;border-bottom:1px solid rgba(255,255,255,0.07);">👤 Personal Information</h3>
+            <div class="form-row">
+              <div class="form-group">
+                <label class="form-label">Full Name *</label>
+                <input class="form-input" id="bk-name" type="text" placeholder="John Doe" required>
+              </div>
+              <div class="form-group">
+                <label class="form-label">Country / Nationality *</label>
+                <input class="form-input" id="bk-country" type="text" placeholder="United Kingdom" required>
+              </div>
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label class="form-label">Email Address</label>
+                <input class="form-input" id="bk-email" type="email" placeholder="john@example.com">
+              </div>
+              <div class="form-group">
+                <label class="form-label">WhatsApp Number</label>
+                <input class="form-input" id="bk-phone" type="tel" placeholder="+44 7700 900123">
+              </div>
+            </div>
+          </div>
+
+          <!-- DATES + GUESTS -->
+          <div style="margin-bottom:2.5rem;">
+            <h3 style="font-family:var(--font-heading);font-size:1.2rem;color:var(--gold);margin-bottom:1.25rem;padding-bottom:0.75rem;border-bottom:1px solid rgba(255,255,255,0.07);">📅 Travel Dates & Guests</h3>
+            <div class="form-row">
+              <div class="form-group">
+                <label class="form-label">Arrival Date *</label>
+                <input class="form-input" id="bk-checkin" type="date" required onchange="updateSummary()">
+              </div>
+              <div class="form-group">
+                <label class="form-label">Departure Date *</label>
+                <input class="form-input" id="bk-checkout" type="date" required onchange="updateSummary()">
+              </div>
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label class="form-label">Adults *</label>
+                <input class="form-input" id="bk-adults" type="number" min="1" max="20" placeholder="2" value="2" required onchange="updateSummary()">
+              </div>
+              <div class="form-group">
+                <label class="form-label">Children (under 12)</label>
+                <input class="form-input" id="bk-kids" type="number" min="0" max="10" placeholder="0" value="0" onchange="updateSummary()">
+              </div>
+            </div>
+          </div>
+
+          <!-- EXPERIENCE SELECTOR -->
+          <div style="margin-bottom:2.5rem;">
+            <h3 style="font-family:var(--font-heading);font-size:1.2rem;color:var(--gold);margin-bottom:1.25rem;padding-bottom:0.75rem;border-bottom:1px solid rgba(255,255,255,0.07);">🌍 Choose Your Experience *</h3>
+            <div id="expOptions">
+              <label class="exp-option" onclick="selectExp(this,'Full Board Accommodation — KES 8,870/adult/night')">
+                <input type="radio" name="experience">
+                <div class="exp-check"><div class="exp-check-inner"></div></div>
+                <span class="exp-option-icon">🛖</span>
+                <div>
+                  <div class="exp-option-name">Full Board Accommodation</div>
+                  <div class="exp-option-price">KES 8,870 / adult · KES 5,100 / child</div>
+                </div>
+              </label>
+              <label class="exp-option" onclick="selectExp(this,'Walking Safari — $110 USD per person (porter & community fee included)')">
+                <input type="radio" name="experience">
+                <div class="exp-check"><div class="exp-check-inner"></div></div>
+                <span class="exp-option-icon">🥾</span>
+                <div>
+                  <div class="exp-option-name">Walking Safari</div>
+                  <div class="exp-option-price">$110 USD per person · Porters & community fee included</div>
+                </div>
+              </label>
+              <label class="exp-option" onclick="selectExp(this,'Bush Camping — Please confirm current rates via WhatsApp')">
+                <input type="radio" name="experience">
+                <div class="exp-check"><div class="exp-check-inner"></div></div>
+                <span class="exp-option-icon">⛺</span>
+                <div>
+                  <div class="exp-option-name">Bush Camping</div>
+                  <div class="exp-option-price">Contact us for current rates</div>
+                </div>
+              </label>
+              <label class="exp-option" onclick="selectExp(this,'Loita Hills Trekking Expedition — Custom pricing based on duration and group size')">
+                <input type="radio" name="experience">
+                <div class="exp-check"><div class="exp-check-inner"></div></div>
+                <span class="exp-option-icon">🏔️</span>
+                <div>
+                  <div class="exp-option-name">Loita Hills Trekking</div>
+                  <div class="exp-option-price">Custom pricing · 2 to 7+ days available</div>
+                </div>
+              </label>
+              <label class="exp-option" onclick="selectExp(this,'Maasai Cultural Experience — Included with Full Board accommodation')">
+                <input type="radio" name="experience">
+                <div class="exp-check"><div class="exp-check-inner"></div></div>
+                <span class="exp-option-icon">🏺</span>
+                <div>
+                  <div class="exp-option-name">Maasai Cultural Experience</div>
+                  <div class="exp-option-price">Included with Full Board · Also available as day visit</div>
+                </div>
+              </label>
+              <label class="exp-option" onclick="selectExp(this,'Multiple Experiences — I want to combine several activities and would like a custom package')">
+                <input type="radio" name="experience">
+                <div class="exp-check"><div class="exp-check-inner"></div></div>
+                <span class="exp-option-icon">✨</span>
+                <div>
+                  <div class="exp-option-name">Multiple Experiences Package</div>
+                  <div class="exp-option-price">Custom quote · Best value for longer stays</div>
+                </div>
+              </label>
+            </div>
+          </div>
+
+          <!-- TRANSPORT -->
+          <div style="margin-bottom:2.5rem;">
+            <h3 style="font-family:var(--font-heading);font-size:1.2rem;color:var(--gold);margin-bottom:1.25rem;padding-bottom:0.75rem;border-bottom:1px solid rgba(255,255,255,0.07);">🚗 Transport (Optional)</h3>
+            <div class="form-group">
+              <label class="form-label">Do you need transport from Nairobi?</label>
+              <select class="form-select" id="bk-transport" onchange="updateSummary()">
+                <option value="none">No, I have my own transport</option>
+                <option value="saloon">Saloon Car — $100 one way</option>
+                <option value="nissan">Nissan Van — $118 one way</option>
+                <option value="cruiser">Land Cruiser 4×4 — $250 one way</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- NOTES -->
+          <div style="margin-bottom:2.5rem;">
+            <h3 style="font-family:var(--font-heading);font-size:1.2rem;color:var(--gold);margin-bottom:1.25rem;padding-bottom:0.75rem;border-bottom:1px solid rgba(255,255,255,0.07);">📝 Special Requests</h3>
+            <div class="form-group">
+              <label class="form-label">Additional Notes</label>
+              <textarea class="form-textarea" id="bk-notes" placeholder="Dietary requirements, special occasions, accessibility needs, specific wildlife interests, arrival time, or any other requests..."></textarea>
+            </div>
+          </div>
+
+          <button type="button" onclick="submitBooking()" class="btn btn-primary" style="width:100%;justify-content:center;font-size:0.85rem;padding:1.25rem;">
+            💬 Continue to WhatsApp →
+          </button>
+          <p style="font-size:0.78rem;color:var(--sand);text-align:center;margin-top:1rem;line-height:1.5;">You'll be redirected to WhatsApp where our team will confirm your booking within 1 hour.</p>
+        </form>
+      </div>
+
+      <!-- SIDEBAR: SUMMARY + WHY BOOK -->
+      <div>
+        <!-- BOOKING SUMMARY -->
+        <div class="booking-summary" data-aos="fade-left" id="bookingSummaryCard">
+          <div class="summary-title">📋 Your Booking Summary</div>
+          <div class="summary-item"><span class="summary-item-label">Experience</span><span class="summary-item-value" id="sum-exp">Not selected</span></div>
+          <div class="summary-item"><span class="summary-item-label">Check-in</span><span class="summary-item-value" id="sum-checkin">—</span></div>
+          <div class="summary-item"><span class="summary-item-label">Check-out</span><span class="summary-item-value" id="sum-checkout">—</span></div>
+          <div class="summary-item"><span class="summary-item-label">Nights</span><span class="summary-item-value" id="sum-nights">—</span></div>
+          <div class="summary-item"><span class="summary-item-label">Adults</span><span class="summary-item-value" id="sum-adults">2</span></div>
+          <div class="summary-item"><span class="summary-item-label">Children</span><span class="summary-item-value" id="sum-kids">0</span></div>
+          <div class="summary-item"><span class="summary-item-label">Transport</span><span class="summary-item-value" id="sum-transport">None</span></div>
+          <div class="summary-total">
+            <span class="summary-total-label">Estimated Total</span>
+            <span class="summary-total-value" id="sum-total">To be confirmed</span>
+          </div>
+        </div>
+
+        <!-- WHY BOOK OLEPOLOS -->
+        <div class="why-book" data-aos="fade-left" data-aos-delay="100">
+          <div style="font-family:var(--font-accent);font-size:0.65rem;letter-spacing:0.25em;text-transform:uppercase;color:var(--gold);margin-bottom:1.25rem;">Why Book Olepolos</div>
+          <div class="why-item"><span class="why-icon">✦</span><div class="why-text"><strong>100% Authentic</strong>Genuine Maasai-owned and operated. No manufactured tourism — just real culture, real wilderness, real connection.</div></div>
+          <div class="why-item"><span class="why-icon">✦</span><div class="why-text"><strong>Community Impact</strong>Every booking directly supports local Maasai families, women artisans, and wildlife conservation.</div></div>
+          <div class="why-item"><span class="why-icon">✦</span><div class="why-text"><strong>Expert Guides</strong>Our guides have led expeditions for Kenya Walking Safaris and leading Kenya tourism companies for years.</div></div>
+          <div class="why-item"><span class="why-icon">✦</span><div class="why-text"><strong>Flexible & Personal</strong>No rigid itineraries. Every experience is tailored to your group, interests, and pace.</div></div>
+          <div class="why-item" style="margin-bottom:0;"><span class="why-icon">✦</span><div class="why-text"><strong>No Hidden Fees</strong>Transparent pricing. Community fees and porter services are included — what you see is what you pay.</div></div>
+        </div>
+
+        <!-- CONTACT DIRECT -->
+        <div style="margin-top:2rem;background:rgba(37,211,102,0.06);border:1px solid rgba(37,211,102,0.2);border-radius:var(--radius-lg);padding:1.5rem;text-align:center;" data-aos="fade-left" data-aos-delay="200">
+          <div style="font-size:0.8rem;color:var(--sand);margin-bottom:0.75rem;">Prefer to talk? Reach us directly:</div>
+          <a href="https://wa.me/254725259186?text=Hello%20Olepolos%20Campsite%2C%20I%20would%20like%20to%20inquire%20about%20accommodation%2C%20safaris%20and%20trekking%20experiences." class="btn btn-primary" style="width:100%;justify-content:center;background:#25D366;box-shadow:0 8px 30px rgba(37,211,102,0.3);" target="_blank">💬 WhatsApp Direct</a>
+          <div style="margin-top:0.75rem;"><a href="tel:+254725259186" style="color:var(--gold);font-size:0.85rem;">📞 +254 725 259186</a></div>
+        </div>
+
+        <!-- TRUST BADGES -->
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-top:2rem;" data-aos="fade-left" data-aos-delay="300">
+          <div style="background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.07);border-radius:var(--radius-lg);padding:1.25rem;text-align:center;">
+            <div style="font-size:1.5rem;margin-bottom:0.25rem;">⭐</div>
+            <div style="font-family:var(--font-accent);font-size:0.6rem;letter-spacing:0.15em;text-transform:uppercase;color:var(--gold);">TripAdvisor</div>
+            <div style="font-size:0.75rem;color:var(--sand);margin-top:0.2rem;">Top Rated Camp</div>
+          </div>
+          <div style="background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.07);border-radius:var(--radius-lg);padding:1.25rem;text-align:center;">
+            <div style="font-size:1.5rem;margin-bottom:0.25rem;">🛡️</div>
+            <div style="font-family:var(--font-accent);font-size:0.6rem;letter-spacing:0.15em;text-transform:uppercase;color:var(--gold);">Secure Booking</div>
+            <div style="font-size:0.75rem;color:var(--sand);margin-top:0.2rem;">WhatsApp confirmed</div>
+          </div>
+          <div style="background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.07);border-radius:var(--radius-lg);padding:1.25rem;text-align:center;">
+            <div style="font-size:1.5rem;margin-bottom:0.25rem;">🌿</div>
+            <div style="font-family:var(--font-accent);font-size:0.6rem;letter-spacing:0.15em;text-transform:uppercase;color:var(--gold);">Eco Tourism</div>
+            <div style="font-size:0.75rem;color:var(--sand);margin-top:0.2rem;">Sustainable camp</div>
+          </div>
+          <div style="background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.07);border-radius:var(--radius-lg);padding:1.25rem;text-align:center;">
+            <div style="font-size:1.5rem;margin-bottom:0.25rem;">🤝</div>
+            <div style="font-family:var(--font-accent);font-size:0.6rem;letter-spacing:0.15em;text-transform:uppercase;color:var(--gold);">Community</div>
+            <div style="font-size:0.75rem;color:var(--sand);margin-top:0.2rem;">100% local owned</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FINAL REASSURANCE -->
+<section style="background:var(--brown-dark);padding:5rem 0;text-align:center;">
+  <div class="container" data-aos="zoom-in">
+    <div class="section-eyebrow" style="justify-content:center;">No Risk</div>
+    <h2 class="section-title" style="font-size:2.5rem;">Questions Before You <em>Book?</em></h2>
+    <p style="font-size:1rem;color:var(--sand);max-width:480px;margin:0 auto 2rem;line-height:1.7;">Our team is available every day on WhatsApp to answer any questions before you commit.</p>
+    <div style="display:flex;gap:1rem;justify-content:center;flex-wrap:wrap;">
+      <a href="https://wa.me/254725259186?text=Hello%20Olepolos%2C%20I%20have%20some%20questions%20before%20booking." class="btn btn-primary" target="_blank">💬 Ask a Question</a>
+      <a href="contact.html" class="btn btn-outline">📧 Email Us</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">        <div><img class="footer-logo-img" src="images/logo.svg" alt="Olepolos Campsite Logo"></div>
+        <div class="footer-logo-sub">Maji Moto · Maasai Mara · Kenya</div><p>Authentic eco-tourism in the heart of Maji Moto, Maasai Mara.</p><div class="footer-social"><a href="#">f</a><a href="#">ig</a><a href="#">ta</a><a href="https://wa.me/254725259186">wa</a></div></div>
+      <div class="footer-col"><h4>Explore</h4><ul><li><a href="about.html">Our Story</a></li><li><a href="experiences.html">Experiences</a></li><li><a href="accommodation.html">Accommodation</a></li><li><a href="walking-safaris.html">Walking Safaris</a></li><li><a href="trekking.html">Trekking</a></li></ul></div>
+      <div class="footer-col"><h4>Plan</h4><ul><li><a href="pricing.html">Pricing</a></li><li><a href="transport.html">Transport</a></li><li><a href="gallery.html">Gallery</a></li><li><a href="booking.html">Book Now</a></li><li><a href="contact.html">Contact</a></li></ul></div>
+      <div class="footer-col"><h4>Contact</h4><div class="footer-contact-item"><span class="footer-contact-icon">📍</span><p>Maji Moto, Maasai Mara, Kenya</p></div><div class="footer-contact-item"><span class="footer-contact-icon">📞</span><p><a href="tel:+254725259186">+254 725 259186</a></p></div><div class="footer-contact-item"><span class="footer-contact-icon">✉️</span><p><a href="mailto:olepoloscampsite@gmail.com">olepoloscampsite@gmail.com</a></p></div></div>
+    </div>
+        <div class="footer-bottom">
+      <p>© 2025 Olepolos Campsite. All rights reserved. Maji Moto, Maasai Mara, Kenya.</p>
+      <div class="footer-powered">Powered by <a href="https://meitatech.co.ke" target="_blank">MeitaTech Solutions</a></div>
+      <div class="footer-bottom-links">
+        <a href="#">Privacy</a>
+        <a href="#">Terms</a>
+        <a href="contact.html">Contact</a>
+      </div>
+    </div>
+  </div>
+</footer>
+<a href="https://wa.me/254725259186?text=Hello%20Olepolos%20Campsite%2C%20I%20would%20like%20to%20inquire%20about%20accommodation%2C%20safaris%20and%20trekking%20experiences." class="whatsapp-float" target="_blank"><svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg></a>
+<button class="theme-toggle">☀️</button>
+
+<div class="modal-overlay" id="bookingModal">
+  <div class="modal">
+    <button class="modal-close">✕</button>
+    <div class="modal-eyebrow">🦁 Reserve Your Spot</div>
+    <h2 class="modal-title">Book Your Adventure</h2>
+    <p class="modal-sub">Fill in your details and we'll continue on WhatsApp.</p>
+    <form id="bookingForm">
+      <div class="form-row">
+        <div class="form-group"><label class="form-label">Name</label><input class="form-input" name="name" type="text" placeholder="Your name" required></div>
+        <div class="form-group"><label class="form-label">Country</label><input class="form-input" name="country" type="text" placeholder="Your country" required></div>
+      </div>
+      <div class="form-row">
+        <div class="form-group"><label class="form-label">Check-in</label><input class="form-input" name="checkin" type="date" required></div>
+        <div class="form-group"><label class="form-label">Check-out</label><input class="form-input" name="checkout" type="date" required></div>
+      </div>
+      <div class="form-row">
+        <div class="form-group"><label class="form-label">Guests</label><input class="form-input" name="guests" type="number" min="1" placeholder="2" required></div>
+        <div class="form-group"><label class="form-label">Experience</label>
+          <select class="form-select" name="experience" required>
+            <option value="">Select</option>
+            <option>Full Board Accommodation</option>
+            <option>Walking Safari (110 USD)</option>
+            <option>Bush Camping</option>
+            <option>Trekking Expedition</option>
+            <option>Multiple Experiences</option>
+          </select>
+        </div>
+      </div>
+      <button type="submit" class="btn btn-primary" style="width:100%;justify-content:center;margin-top:0.5rem;">💬 Continue To WhatsApp →</button>
+    </form>
+  </div>
+</div>
+<script src="js/main.js"></script>
+<script>
+  let selectedExp = '';
+
+  function selectExp(el, val) {
+    document.querySelectorAll('.exp-option').forEach(o => o.classList.remove('selected'));
+    el.classList.add('selected');
+    selectedExp = val;
+    document.getElementById('sum-exp').textContent = val.split('—')[0].trim();
+    updateSummary();
+  }
+
+  function updateSummary() {
+    const ci = document.getElementById('bk-checkin').value;
+    const co = document.getElementById('bk-checkout').value;
+    const adults = parseInt(document.getElementById('bk-adults').value) || 2;
+    const kids = parseInt(document.getElementById('bk-kids').value) || 0;
+    const transport = document.getElementById('bk-transport').value;
+
+    document.getElementById('sum-adults').textContent = adults;
+    document.getElementById('sum-kids').textContent = kids;
+
+    if (ci) document.getElementById('sum-checkin').textContent = new Date(ci).toLocaleDateString('en-GB', {day:'numeric',month:'short',year:'numeric'});
+    if (co) document.getElementById('sum-checkout').textContent = new Date(co).toLocaleDateString('en-GB', {day:'numeric',month:'short',year:'numeric'});
+
+    let nights = 0;
+    if (ci && co) {
+      nights = Math.max(0, Math.ceil((new Date(co) - new Date(ci)) / 86400000));
+      document.getElementById('sum-nights').textContent = nights + (nights === 1 ? ' night' : ' nights');
+    }
+
+    const transportLabel = { none: 'None', saloon: 'Saloon Car (+$100)', nissan: 'Nissan Van (+$118)', cruiser: 'Land Cruiser (+$250)' };
+    document.getElementById('sum-transport').textContent = transportLabel[transport] || 'None';
+
+    let totalText = 'To be confirmed via WhatsApp';
+    if (selectedExp.includes('Full Board') && nights > 0) {
+      const adultTotal = adults * 8870 * nights;
+      const kidsTotal = kids * 5100 * nights;
+      const transportCost = { none:0, saloon:13000, nissan:15340, cruiser:32500 }[transport] || 0;
+      const total = adultTotal + kidsTotal + transportCost;
+      totalText = `KES ${total.toLocaleString()}`;
+    }
+    document.getElementById('sum-total').textContent = totalText;
+  }
+
+  function submitBooking() {
+    const name = document.getElementById('bk-name').value.trim();
+    const country = document.getElementById('bk-country').value.trim();
+    const checkin = document.getElementById('bk-checkin').value;
+    const checkout = document.getElementById('bk-checkout').value;
+    const adults = document.getElementById('bk-adults').value;
+    const kids = document.getElementById('bk-kids').value;
+    const transport = document.getElementById('bk-transport').value;
+    const notes = document.getElementById('bk-notes').value.trim();
+
+    if (!name || !country || !checkin || !checkout) {
+      alert('Please fill in your name, country, and travel dates.');
+      return;
+    }
+    if (!selectedExp) {
+      alert('Please select an experience.');
+      return;
+    }
+
+    const transportLabels = { none: 'No transport needed', saloon: 'Saloon Car ($100 one way)', nissan: 'Nissan Van ($118 one way)', cruiser: 'Land Cruiser 4×4 ($250 one way)' };
+    const nights = Math.ceil((new Date(checkout) - new Date(checkin)) / 86400000);
+
+    const msg = encodeURIComponent(
+      `Hello Olepolos Campsite! 🌍\n\n` +
+      `I would like to book an experience at your campsite.\n\n` +
+      `👤 *Guest Details:*\n` +
+      `• Name: ${name}\n` +
+      `• Country: ${country}\n\n` +
+      `📅 *Travel Dates:*\n` +
+      `• Check-in: ${new Date(checkin).toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'})}\n` +
+      `• Check-out: ${new Date(checkout).toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'})}\n` +
+      `• Duration: ${nights} night(s)\n\n` +
+      `👥 *Guests:*\n` +
+      `• Adults: ${adults}\n` +
+      `• Children: ${kids}\n\n` +
+      `🌟 *Experience:*\n${selectedExp}\n\n` +
+      `🚗 *Transport:* ${transportLabels[transport]}\n\n` +
+      (notes ? `📝 *Special Requests:*\n${notes}\n\n` : '') +
+      `Please confirm availability and pricing. Thank you! 🦁`
+    );
+    window.open(`https://wa.me/254725259186?text=${msg}`, '_blank');
+  }
+</script>
+</body></html>

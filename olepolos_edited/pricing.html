@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pricing | Olepolos Campsite — Safari, Accommodation & Transport Prices Kenya</title>
+  <meta name="description" content="Full pricing for Olepolos Campsite — accommodation from KES 8,870, walking safaris 110 USD, transport options and activity prices in Maasai Mara Kenya.">
+  <link rel="stylesheet" href="css/styles.css">
+  <style>
+    .hero-pricing { background-image: url('images/IMG-20260525-WA0104.jpg'); }
+    .price-section { background: var(--charcoal); padding: 8rem 0; }
+    .price-section:nth-child(even) { background: var(--charcoal-mid); }
+    .price-card {
+      background: rgba(255,255,255,0.03);
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: var(--radius-xl); padding: 2.5rem;
+      transition: var(--transition); position: relative;
+      text-align: center;
+    }
+    .price-card::before {
+      content: ''; position: absolute; top: 0; left: 0; right: 0;
+      height: 4px; border-radius: var(--radius-xl) var(--radius-xl) 0 0;
+      background: linear-gradient(90deg, var(--sunset), var(--gold));
+      transform: scaleX(0); transition: transform 0.4s ease;
+    }
+    .price-card:hover::before { transform: scaleX(1); }
+    .price-card:hover { transform: translateY(-8px); border-color: rgba(201,151,58,0.3); box-shadow: var(--shadow-gold); }
+    .price-card.featured {
+      border-color: rgba(201,151,58,0.35);
+      background: rgba(201,151,58,0.05);
+    }
+    .price-card.featured::before { transform: scaleX(1); }
+    .price-card-icon { font-size: 3rem; margin-bottom: 1rem; display: block; }
+    .price-card-name { font-family: var(--font-heading); font-size: 1.5rem; color: var(--ivory); font-weight: 600; margin-bottom: 0.5rem; }
+    .price-card-desc { font-size: 0.85rem; line-height: 1.7; color: var(--sand); margin-bottom: 1.5rem; }
+    .price-amount { font-family: var(--font-display); font-size: 2.8rem; font-weight: 700; color: var(--gold); line-height: 1; }
+    .price-unit { font-family: var(--font-body); font-size: 0.85rem; color: var(--sand); margin-top: 0.25rem; }
+    .price-features { list-style: none; text-align: left; margin: 1.5rem 0; display: flex; flex-direction: column; gap: 0.6rem; }
+    .price-features li { display: flex; align-items: center; gap: 0.6rem; font-size: 0.875rem; color: var(--sand-light); }
+    .price-features li::before { content: '✓'; color: var(--gold); font-weight: 700; flex-shrink: 0; }
+    .vehicle-card {
+      background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.08);
+      border-radius: var(--radius-xl); padding: 2.5rem;
+      display: flex; gap: 2rem; align-items: center;
+      transition: var(--transition); margin-bottom: 1.5rem;
+    }
+    .vehicle-card:hover { border-color: rgba(201,151,58,0.3); transform: translateX(6px); }
+    .vehicle-emoji { font-size: 3.5rem; flex-shrink: 0; }
+    .vehicle-name { font-family: var(--font-heading); font-size: 1.4rem; color: var(--ivory); font-weight: 600; margin-bottom: 0.25rem; }
+    .vehicle-desc { font-size: 0.875rem; color: var(--sand); line-height: 1.6; }
+    .vehicle-price { margin-left: auto; text-align: right; flex-shrink: 0; }
+    .vehicle-price .amount { font-family: var(--font-display); font-size: 2rem; color: var(--gold); font-weight: 700; display: block; }
+    .vehicle-price .unit { font-size: 0.75rem; color: var(--sand); font-family: var(--font-accent); letter-spacing: 0.1em; }
+    .pricing-note {
+      background: rgba(201,151,58,0.08); border: 1px solid rgba(201,151,58,0.2);
+      border-radius: var(--radius-lg); padding: 1.5rem 2rem;
+      font-size: 0.875rem; color: var(--sand); line-height: 1.7;
+      margin-top: 2rem;
+    }
+    .pricing-note strong { color: var(--gold); }
+    @media(max-width:768px) { .vehicle-card { flex-wrap:wrap; } .vehicle-price { margin-left:0; text-align:left; } }
+  </style>
+</head>
+<body>
+<div class="scroll-progress"></div>
+<nav class="navbar scrolled" id="navbar">
+  <a href="index.html" class="nav-logo">
+    <img src="images/logo.svg" alt="Olepolos Campsite Logo">
+  </a>
+  <div class="nav-links">
+    <a href="index.html">Home</a><a href="about.html">About</a><a href="experiences.html">Experiences</a>
+    <a href="accommodation.html">Stay</a><a href="walking-safaris.html">Safaris</a>
+    <a href="gallery.html">Gallery</a><a href="pricing.html" class="active">Pricing</a><a href="contact.html">Contact</a>
+    <a href="#" class="nav-cta" data-book>Book Now</a>
+  </div>
+  <div class="nav-hamburger" onclick="openMenu()"><span></span><span></span><span></span></div>
+</nav>
+<div class="nav-mobile-menu"><span class="nav-close">✕</span>
+  <a href="index.html">Home</a><a href="about.html">About</a><a href="experiences.html">Experiences</a>
+  <a href="accommodation.html">Accommodation</a><a href="walking-safaris.html">Walking Safaris</a>
+  <a href="trekking.html">Trekking</a><a href="maasai-culture.html">Maasai Culture</a>
+  <a href="gallery.html">Gallery</a><a href="pricing.html">Pricing</a>
+  <a href="transport.html">Transport</a><a href="community.html">Community</a>
+  <a href="contact.html">Contact</a><a href="booking.html" style="color:var(--gold);">📅 Book Now</a>
+</div>
+<div class="nav-overlay"></div>
+
+<section class="page-hero hero-pricing">
+  <div class="page-hero-content container">
+    <div class="breadcrumb"><a href="index.html">Home</a><span>/</span>Pricing</div>
+    <div class="section-eyebrow">Transparent Pricing</div>
+    <h1 class="section-title" style="font-size:clamp(2.5rem,6vw,4.5rem);">Simple <em>Pricing</em></h1>
+    <p style="font-size:1.05rem;color:var(--sand-light);max-width:540px;line-height:1.7;">No hidden fees. No surprises. Clear, honest pricing so you can plan your perfect Maasai Mara adventure.</p>
+  </div>
+</section>
+
+<!-- ACCOMMODATION PRICING -->
+<section class="price-section">
+  <div class="container">
+    <div class="text-center" data-aos="fade-up" style="margin-bottom:4rem;">
+      <div class="section-eyebrow">Where You Sleep</div>
+      <h2 class="section-title">Accommodation <em>Prices</em></h2>
+    </div>
+    <div class="grid-3" data-aos="fade-up">
+      <div class="price-card">
+        <span class="price-card-icon">🛖</span>
+        <div class="price-card-name">Full Board — Adult</div>
+        <p class="price-card-desc">All meals included. Authentic Maasai hospitality with home-cooked meals and cultural immersion.</p>
+        <div class="price-amount">KES 8,870</div>
+        <div class="price-unit">per adult / per night</div>
+        <ul class="price-features">
+          <li>Breakfast, lunch & dinner</li>
+          <li>Campsite accommodation</li>
+          <li>Maasai guide included</li>
+          <li>Evening campfire</li>
+          <li>24/7 Maasai security</li>
+        </ul>
+        <a href="#" class="btn btn-outline" data-book style="width:100%;justify-content:center;">Book Adult Rate</a>
+      </div>
+      <div class="price-card featured">
+        <div style="position:absolute;top:-12px;left:50%;transform:translateX(-50%);background:linear-gradient(135deg,var(--sunset),var(--gold));color:white;padding:0.3rem 1.2rem;border-radius:20px;font-size:0.65rem;font-family:var(--font-accent);letter-spacing:0.2em;text-transform:uppercase;white-space:nowrap;">Family Friendly</div>
+        <span class="price-card-icon">👧</span>
+        <div class="price-card-name">Full Board — Kids</div>
+        <p class="price-card-desc">Special children's pricing — same full board experience, with activities perfect for young adventurers.</p>
+        <div class="price-amount">KES 5,100</div>
+        <div class="price-unit">per child / per night</div>
+        <ul class="price-features">
+          <li>All meals included</li>
+          <li>Kid-friendly activities</li>
+          <li>Supervised wildlife walks</li>
+          <li>Cultural storytelling</li>
+          <li>Safe campsite environment</li>
+        </ul>
+        <a href="#" class="btn btn-primary" data-book style="width:100%;justify-content:center;">Book Family Rate</a>
+      </div>
+      <div class="price-card">
+        <span class="price-card-icon">⛺</span>
+        <div class="price-card-name">Self-Catered Camping</div>
+        <p class="price-card-desc">Bring your own food and supplies. Campsite access, firewood, and water included. Perfect for independent groups.</p>
+        <div class="price-amount" style="font-size:2rem;">Contact Us</div>
+        <div class="price-unit">group rates available</div>
+        <ul class="price-features">
+          <li>Campsite access</li>
+          <li>Firewood provided</li>
+          <li>Water access</li>
+          <li>Security included</li>
+          <li>Tent hire available</li>
+        </ul>
+        <a href="contact.html" class="btn btn-outline" style="width:100%;justify-content:center;">Request Quote</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ACTIVITIES PRICING -->
+<section class="price-section">
+  <div class="container">
+    <div class="text-center" data-aos="fade-up" style="margin-bottom:4rem;">
+      <div class="section-eyebrow">Adventures & Experiences</div>
+      <h2 class="section-title">Activity <em>Prices</em></h2>
+    </div>
+    <div class="grid-3" data-aos="fade-up">
+      <div class="price-card featured">
+        <span class="price-card-icon">🥾</span>
+        <div class="price-card-name">Walking Safari</div>
+        <p class="price-card-desc">Full-day walking safari in Maasai Mara wilderness. Expert guide, porter, and community fee all included.</p>
+        <div class="price-amount">$110</div>
+        <div class="price-unit">110 USD / 11,000 KES per person</div>
+        <ul class="price-features">
+          <li>Expert Maasai guide</li>
+          <li>Porter services included</li>
+          <li>Community fee included</li>
+          <li>Bush lunch optional</li>
+          <li>Wildlife tracking</li>
+        </ul>
+        <a href="walking-safaris.html" class="btn btn-primary" style="width:100%;justify-content:center;">Book Safari</a>
+      </div>
+      <div class="price-card">
+        <span class="price-card-icon">🏔️</span>
+        <div class="price-card-name">Loita Hills Trekking</div>
+        <p class="price-card-desc">Multi-day trekking expeditions — 2 to 7+ day options through the spectacular Loita Hills and Nkurman escarpment.</p>
+        <div class="price-amount" style="font-size:2rem;">From $80</div>
+        <div class="price-unit">per person per day — varies by package</div>
+        <ul class="price-features">
+          <li>Professional expedition guide</li>
+          <li>All meals in the field</li>
+          <li>Camping equipment</li>
+          <li>Flexible durations</li>
+        </ul>
+        <a href="trekking.html" class="btn btn-outline" style="width:100%;justify-content:center;">View Packages</a>
+      </div>
+      <div class="price-card">
+        <span class="price-card-icon">🏺</span>
+        <div class="price-card-name">Cultural Experiences</div>
+        <p class="price-card-desc">Maasai warrior training, traditional dance, fire-making, village visits, and campfire storytelling ceremonies.</p>
+        <div class="price-amount" style="font-size:2rem;">Included</div>
+        <div class="price-unit">with full board accommodation</div>
+        <ul class="price-features">
+          <li>Maasai dance ceremony</li>
+          <li>Fire-making lesson</li>
+          <li>Village community visit</li>
+          <li>Campfire storytelling</li>
+        </ul>
+        <a href="maasai-culture.html" class="btn btn-outline" style="width:100%;justify-content:center;">Learn More</a>
+      </div>
+    </div>
+    <div class="pricing-note" data-aos="fade-up">
+      <strong>Note:</strong> Activity prices may vary by group size, season, and duration. Community fees support local Maasai families and wildlife conservation directly. Contact us for custom group rates and multi-day package discounts.
+    </div>
+  </div>
+</section>
+
+<!-- TRANSPORT PRICING -->
+<section class="price-section">
+  <div class="container">
+    <div class="text-center" data-aos="fade-up" style="margin-bottom:4rem;">
+      <div class="section-eyebrow">Getting Here</div>
+      <h2 class="section-title">Transport <em>Prices</em></h2>
+      <p class="section-subtitle">From Nairobi to Maji Moto, Maasai Mara. All vehicles include fuel, driver, and road tolls.</p>
+    </div>
+    <div style="max-width:800px;margin:0 auto;" data-aos="fade-up">
+      <div class="vehicle-card" data-tilt>
+        <div class="vehicle-emoji">🚗</div>
+        <div>
+          <div class="vehicle-name">Saloon Car</div>
+          <p class="vehicle-desc">Comfortable saloon vehicle for 1-3 passengers. Ideal for individuals and couples. Standard road comfort for the Nairobi–Maji Moto journey.</p>
+          <div style="display:flex;gap:0.75rem;margin-top:0.75rem;flex-wrap:wrap;">
+            <span class="tag">1-3 Passengers</span>
+            <span class="tag">~5 Hours</span>
+            <span class="tag">Door to Door</span>
+          </div>
+        </div>
+        <div class="vehicle-price">
+          <span class="amount">$100</span>
+          <span class="unit">one way</span>
+        </div>
+      </div>
+      <div class="vehicle-card" data-tilt>
+        <div class="vehicle-emoji">🚐</div>
+        <div>
+          <div class="vehicle-name">Nissan Matatu / Van</div>
+          <p class="vehicle-desc">Spacious Nissan van for families and small groups. Good ground clearance for the Mara roads. Popular choice for groups of 4-8 passengers.</p>
+          <div style="display:flex;gap:0.75rem;margin-top:0.75rem;flex-wrap:wrap;">
+            <span class="tag">4-8 Passengers</span>
+            <span class="tag">~5 Hours</span>
+            <span class="tag">Luggage Space</span>
+          </div>
+        </div>
+        <div class="vehicle-price">
+          <span class="amount">$118</span>
+          <span class="unit">one way</span>
+        </div>
+      </div>
+      <div class="vehicle-card" data-tilt>
+        <div class="vehicle-emoji">🚙</div>
+        <div>
+          <div class="vehicle-name">Land Cruiser 4×4</div>
+          <p class="vehicle-desc">The safari standard. Toyota Land Cruiser with full 4-wheel drive for the roughest terrain. Perfect for groups and for continuing to the Maasai Mara game reserve.</p>
+          <div style="display:flex;gap:0.75rem;margin-top:0.75rem;flex-wrap:wrap;">
+            <span class="tag">Up to 8 Passengers</span>
+            <span class="tag">4×4 Terrain</span>
+            <span class="tag">Safari Ready</span>
+          </div>
+        </div>
+        <div class="vehicle-price">
+          <span class="amount">$250</span>
+          <span class="unit">one way</span>
+        </div>
+      </div>
+    </div>
+    <div class="pricing-note" data-aos="fade-up">
+      <strong>Transport Note:</strong> All prices are from Nairobi (CBD or JKIA) to Maji Moto. Return journey prices apply equally. Pickup from other Nairobi locations may vary slightly. Contact us to arrange your exact transfer.
+    </div>
+    <div style="text-align:center;margin-top:3rem;" data-aos="fade-up">
+      <a href="transport.html" class="btn btn-primary">View Full Transport Guide →</a>
+    </div>
+  </div>
+</section>
+
+<!-- FULL PRICE TABLE -->
+<section style="background:var(--charcoal);padding:8rem 0;">
+  <div class="container">
+    <div class="text-center" data-aos="fade-up" style="margin-bottom:3rem;">
+      <div class="section-eyebrow">At a Glance</div>
+      <h2 class="section-title">Full Price <em>Summary</em></h2>
+    </div>
+    <div style="background:rgba(255,255,255,0.02);border:1px solid rgba(255,255,255,0.07);border-radius:var(--radius-xl);overflow:hidden;" data-aos="fade-up">
+      <table style="width:100%;border-collapse:collapse;">
+        <thead>
+          <tr style="background:rgba(201,151,58,0.1);border-bottom:1px solid rgba(201,151,58,0.2);">
+            <th style="padding:1.25rem 2rem;text-align:left;font-family:var(--font-accent);font-size:0.7rem;letter-spacing:0.2em;text-transform:uppercase;color:var(--gold);">Item</th>
+            <th style="padding:1.25rem 2rem;text-align:right;font-family:var(--font-accent);font-size:0.7rem;letter-spacing:0.2em;text-transform:uppercase;color:var(--gold);">KES</th>
+            <th style="padding:1.25rem 2rem;text-align:right;font-family:var(--font-accent);font-size:0.7rem;letter-spacing:0.2em;text-transform:uppercase;color:var(--gold);">USD</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr style="border-bottom:1px solid rgba(255,255,255,0.05);">
+            <td style="padding:1.25rem 2rem;font-size:0.9rem;color:var(--sand-light);">Full Board — Adult (per night)</td>
+            <td style="padding:1.25rem 2rem;text-align:right;font-family:var(--font-display);color:var(--gold);">8,870</td>
+            <td style="padding:1.25rem 2rem;text-align:right;font-size:0.85rem;color:var(--sand);">~$68</td>
+          </tr>
+          <tr style="border-bottom:1px solid rgba(255,255,255,0.05);background:rgba(255,255,255,0.01);">
+            <td style="padding:1.25rem 2rem;font-size:0.9rem;color:var(--sand-light);">Full Board — Kids (per night)</td>
+            <td style="padding:1.25rem 2rem;text-align:right;font-family:var(--font-display);color:var(--gold);">5,100</td>
+            <td style="padding:1.25rem 2rem;text-align:right;font-size:0.85rem;color:var(--sand);">~$39</td>
+          </tr>
+          <tr style="border-bottom:1px solid rgba(255,255,255,0.05);">
+            <td style="padding:1.25rem 2rem;font-size:0.9rem;color:var(--sand-light);">Walking Safari (per person, incl. porter & community fee)</td>
+            <td style="padding:1.25rem 2rem;text-align:right;font-family:var(--font-display);color:var(--gold);">11,000</td>
+            <td style="padding:1.25rem 2rem;text-align:right;font-size:0.85rem;color:var(--sand);">$110</td>
+          </tr>
+          <tr style="border-bottom:1px solid rgba(255,255,255,0.05);background:rgba(255,255,255,0.01);">
+            <td style="padding:1.25rem 2rem;font-size:0.9rem;color:var(--sand-light);">Transport — Saloon Car (Nairobi–Maji Moto, one way)</td>
+            <td style="padding:1.25rem 2rem;text-align:right;font-size:0.85rem;color:var(--sand);">~13,000</td>
+            <td style="padding:1.25rem 2rem;text-align:right;font-family:var(--font-display);color:var(--gold);">$100</td>
+          </tr>
+          <tr style="border-bottom:1px solid rgba(255,255,255,0.05);">
+            <td style="padding:1.25rem 2rem;font-size:0.9rem;color:var(--sand-light);">Transport — Nissan Van (Nairobi–Maji Moto, one way)</td>
+            <td style="padding:1.25rem 2rem;text-align:right;font-size:0.85rem;color:var(--sand);">~15,340</td>
+            <td style="padding:1.25rem 2rem;text-align:right;font-family:var(--font-display);color:var(--gold);">$118</td>
+          </tr>
+          <tr style="border-bottom:1px solid rgba(255,255,255,0.05);background:rgba(255,255,255,0.01);">
+            <td style="padding:1.25rem 2rem;font-size:0.9rem;color:var(--sand-light);">Transport — Land Cruiser 4×4 (Nairobi–Maji Moto, one way)</td>
+            <td style="padding:1.25rem 2rem;text-align:right;font-size:0.85rem;color:var(--sand);">~32,500</td>
+            <td style="padding:1.25rem 2rem;text-align:right;font-family:var(--font-display);color:var(--gold);">$250</td>
+          </tr>
+          <tr>
+            <td style="padding:1.25rem 2rem;font-size:0.9rem;color:var(--sand-light);">Loita Hills Trekking (per day, per person — varies)</td>
+            <td style="padding:1.25rem 2rem;text-align:right;font-size:0.85rem;color:var(--sand);">~10,400+</td>
+            <td style="padding:1.25rem 2rem;text-align:right;font-family:var(--font-display);color:var(--gold);">From $80</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section style="background:var(--brown-dark);padding:6rem 0;text-align:center;">
+  <div class="container" data-aos="zoom-in">
+    <div class="section-eyebrow" style="justify-content:center;">Ready to Book?</div>
+    <h2 class="section-title">Your <em>Adventure</em> Awaits</h2>
+    <p style="font-size:1rem;color:var(--sand);max-width:500px;margin:0 auto 2rem;line-height:1.7;">Contact us for custom group packages, seasonal rates, and multi-day expedition pricing.</p>
+    <div style="display:flex;gap:1rem;justify-content:center;flex-wrap:wrap;">
+      <a href="#" class="btn btn-primary" data-book>💬 Book via WhatsApp</a>
+      <a href="contact.html" class="btn btn-outline">📧 Send Enquiry</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">        <div><img class="footer-logo-img" src="images/logo.svg" alt="Olepolos Campsite Logo"></div>
+        <div class="footer-logo-sub">Maji Moto · Maasai Mara · Kenya</div><p>Authentic eco-tourism in the heart of Maji Moto, Maasai Mara.</p><div class="footer-social"><a href="#">f</a><a href="#">ig</a><a href="#">ta</a><a href="https://wa.me/254725259186">wa</a></div></div>
+      <div class="footer-col"><h4>Explore</h4><ul><li><a href="about.html">Our Story</a></li><li><a href="experiences.html">Experiences</a></li><li><a href="accommodation.html">Accommodation</a></li><li><a href="walking-safaris.html">Walking Safaris</a></li><li><a href="trekking.html">Trekking</a></li></ul></div>
+      <div class="footer-col"><h4>Plan</h4><ul><li><a href="pricing.html">Pricing</a></li><li><a href="transport.html">Transport</a></li><li><a href="gallery.html">Gallery</a></li><li><a href="booking.html">Book Now</a></li><li><a href="contact.html">Contact</a></li></ul></div>
+      <div class="footer-col"><h4>Contact</h4><div class="footer-contact-item"><span class="footer-contact-icon">📍</span><p>Maji Moto, Maasai Mara, Kenya</p></div><div class="footer-contact-item"><span class="footer-contact-icon">📞</span><p><a href="tel:+254725259186">+254 725 259186</a></p></div><div class="footer-contact-item"><span class="footer-contact-icon">✉️</span><p><a href="mailto:olepoloscampsite@gmail.com">olepoloscampsite@gmail.com</a></p></div></div>
+    </div>
+        <div class="footer-bottom">
+      <p>© 2025 Olepolos Campsite. All rights reserved. Maji Moto, Maasai Mara, Kenya.</p>
+      <div class="footer-powered">Powered by <a href="https://meitatech.co.ke" target="_blank">MeitaTech Solutions</a></div>
+      <div class="footer-bottom-links">
+        <a href="#">Privacy</a>
+        <a href="#">Terms</a>
+        <a href="contact.html">Contact</a>
+      </div>
+    </div>
+  </div>
+</footer>
+<a href="https://wa.me/254725259186?text=Hello%20Olepolos%20Campsite%2C%20I%20would%20like%20to%20inquire%20about%20pricing." class="whatsapp-float" target="_blank"><svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg></a>
+<button class="theme-toggle">☀️</button>
+<div class="modal-overlay" id="bookingModal"><div class="modal"><button class="modal-close">✕</button><div class="modal-eyebrow">Reserve Your Spot</div><h2 class="modal-title">Book Your Visit</h2><p class="modal-sub">Continue your booking on WhatsApp.</p><form id="bookingForm"><div class="form-row"><div class="form-group"><label class="form-label">Name</label><input class="form-input" name="name" type="text" placeholder="Your name" required></div><div class="form-group"><label class="form-label">Country</label><input class="form-input" name="country" type="text" placeholder="Your country" required></div></div><div class="form-row"><div class="form-group"><label class="form-label">Check-in</label><input class="form-input" name="checkin" type="date" required></div><div class="form-group"><label class="form-label">Check-out</label><input class="form-input" name="checkout" type="date" required></div></div><div class="form-row"><div class="form-group"><label class="form-label">Guests</label><input class="form-input" name="guests" type="number" min="1" placeholder="2" required></div><div class="form-group"><label class="form-label">Experience</label><select class="form-select" name="experience" required><option value="">Select</option><option>Full Board Accommodation</option><option>Walking Safari (110 USD)</option><option>Bush Camping</option><option>Loita Hills Trekking</option><option>Multiple Experiences</option></select></div></div><button type="submit" class="btn btn-primary" style="width:100%;justify-content:center;margin-top:0.5rem;">💬 Continue To WhatsApp</button></form></div></div>
+<script src="js/main.js"></script>
+</body></html>
